@@ -1,0 +1,32 @@
+[project]
+name = "rx7-vehicle"
+version = "0.1.0"
+description = "Stage 2: Mazda RX-7 (FD3S) vehicle simulation in MuJoCo, built around the stage-1 engine"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "rx7-engine",
+    "mujoco==4.0.1",
+    "numpy>=2.0",
+    "numba>=0.61",
+    "gymnasium>=1.0",
+    "matplotlib>=3.9",
+    "pillow>=10",
+    "imageio-ffmpeg>=0.5",
+    "trimesh>=4.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rx7_vehicle"]
+
+[tool.uv.sources]
+rx7-engine = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
