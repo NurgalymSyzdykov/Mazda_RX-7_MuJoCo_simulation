@@ -64,6 +64,23 @@ def test_static_alignment(car):
     assert np.degrees(al["toe"]) == pytest.approx(np.degrees(want_toe), abs=0.05)
 
 
+def test_parked_car_does_not_creep_or_jitter(car):
+    """No inputs, brakes off, 20 s: the car stays where it is.  (Camber thrust used to act on wheels
+    that were not rolling and pushed it along at 0.25 mm/s.)"""
+    car.reset()
+    car.step(Controls(), 5.0)                                    # settle on the springs
+    p0, z = car.data.qpos[:2].copy(), []
+    for _ in range(150):
+        car.step(Controls(), 0.1)
+        z.append(car.data.qpos[2])
+    moved = float(np.linalg.norm(car.data.qpos[:2] - p0))
+    assert moved < 0.2e-3                                        # under 0.2 mm in 15 s
+    assert car.speed < 2e-5
+    assert np.abs(car.data.qvel[car.spin_dofs]).max() < 1e-3     # wheels are not turning
+    assert np.std(z) < 1e-6                                      # no ride-height jitter
+    assert car.rpm == pytest.approx(car.engine_spec.idle_rpm, abs=30.0)
+
+
 # ------------------------------------------------------------------------------ suspension
 def test_mujoco_linkage_follows_the_kinematic_solver(car):
     """Load the body down and compare camber and toe at the wheels with the analytic solver."""

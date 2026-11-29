@@ -15,11 +15,11 @@ learning is trained here; the drift environment for stage 3 is ported and passes
 | 0–100 km/h | 5.46 s | 5.3 to 5.6 s |
 | Quarter mile (1 ft rollout) | 13.38 s at 169 km/h | 13.9 to 14.0 s at 160 to 161 km/h |
 | Top speed | 263 km/h | 253 to 256 km/h |
-| Braking 60–0 mph, 70–0 mph | 36.3 m, 48.5 m | 33.5 to 37.5 m, 47.5 m |
+| Braking 60–0 mph, 70–0 mph | 36.1 m, 48.5 m | 33.5 to 37.5 m, 47.5 m |
 | Skidpad, 200 ft / 300 ft | 0.95 g (calibrated to) / 0.96 g | 0.95 g / 0.99 g |
 | Boost after snapping the throttle open | 90 % in 0.79 s at 2500 rpm, 0.47 s at 5000 rpm | not found |
 | Scripted drift, 15 m circle | held 30 s at 30° slip angle, 0.17 m from the line on average | – |
-| Simulation speed | 18 × real time on one core, 1 ms timestep | target: at least 5 × |
+| Simulation speed | 17 × real time on one core, 1 ms timestep | target: at least 5 × |
 
 Braking and cornering land inside the published figures. In a straight line the car is stronger than
 the test cars: the quarter-mile trap speed is 5 % high and top speed 3 % high. That is not tuned
@@ -30,7 +30,7 @@ away; [what I can and cannot account for is below](#where-the-simulation-and-the
 Everything runs from the repository root, in the workspace's environment (`uv sync` once).
 
 ```bash
-uv run pytest                                             # both stages: 47 tests in stage 2
+uv run pytest                                             # both stages: 48 tests in stage 2
 uv run python stage2_vehicle/scripts/run_checks.py        # all the numbers in this file -> outputs/data/checks.json (about 5 min)
 uv run python stage2_vehicle/scripts/make_plots.py        # outputs/plots/*.png
 uv run python stage2_vehicle/scripts/render_launch.py     # the three videos (each takes a few minutes)
@@ -239,14 +239,14 @@ calibration, raw stage-1 map. Published figures are for the R1 unless marked.
 | Quarter mile, from rest, s | **13.75** | 13.95 | 14.00<br>14.10<br>13.40 | Road & Track, April 1992, Touring<br>AutoWeek, 1993<br>task brief (source not given) |
 | Quarter-mile trap speed, km/h | **169** | 170 | 161<br>160<br>159<br>161 | Car and Driver, September 1993<br>Motor Trend, July/August 1993<br>Road & Track, April 1992, Touring<br>task brief (source not given) |
 | Top speed, km/h | **263** | 265 | 256<br>253<br>254 | Motor Trend, July/August 1993 (measured)<br>Car and Driver, September 1993 (drag limited)<br>Road & Track, April 1992, Touring (estimated, at 6475 rpm in 5th) |
-| Braking 60–0 mph, m | **36.3** | 38.6 | 33.5<br>37.5<br>34.0 | Motor Trend, July/August 1993<br>Road & Track, April 1992, Touring<br>task brief (source not given) |
-| Braking 65–0 mph, m | **41.8** | 45.0 | 38.7 | AutoWeek, 1993 |
+| Braking 60–0 mph, m | **36.1** | 38.6 | 33.5<br>37.5<br>34.0 | Motor Trend, July/August 1993<br>Road & Track, April 1992, Touring<br>task brief (source not given) |
+| Braking 65–0 mph, m | **41.9** | 44.8 | 38.7 | AutoWeek, 1993 |
 | Braking 70–0 mph, m | **48.5** | 51.9 | 47.5 | Car and Driver, September 1993 |
-| Braking 80–0 mph, m | **62.9** | 66.7 | 67.7 | Road & Track, April 1992, Touring |
+| Braking 80–0 mph, m | **63.0** | 66.7 | 67.7 | Road & Track, April 1992, Touring |
 | Skidpad, 200 ft, g | **0.95** | 0.87 | 0.95<br>0.94 | Road & Track, April 1992 (the figure the tyre grip factor is calibrated to)<br>Road & Track, April 1992, Touring |
 | Skidpad, 300 ft, g | **0.96** | 0.88 | 0.99 | Car and Driver, September 1993 |
 | Understeer gradient at the road wheels, deg/g | **0.89** | 0.93 | not found | |
-| Understeer gradient at the steering wheel, deg/g | **35.09** | 34.84 | not found | |
+| Understeer gradient at the steering wheel, deg/g | **35.02** | 34.76 | not found | |
 | Roll gradient, deg/g | **5.15** | 5.15 | not found | |
 
 How the tests are driven: a clutch-slip launch from 5000 rpm with the throttle feathered for
@@ -286,7 +286,7 @@ Steering: 36.0° and 32.0° at full lock, which is the published figure by const
 arm was chosen for it). Not constructed: the ratio is 16.6 on centre and 15.4 averaged lock to
 lock (published: 15.0 overall), and the turning circle is 10.5 m through the outer front tyre
 (published 10.8 m). The MuJoCo linkage follows the solver: with the body pushed down
-57 mm, camber differs by at most 0.007° and toe by 0.018°.
+56 mm, camber differs by at most 0.008° and toe by 0.023°.
 
 ### 6. Scripted drift
 
@@ -308,12 +308,12 @@ search of about 300 trials; nothing is learned.
 
 ### 7. Simulation speed
 
-18 × real time on one core (55 µs per step) at the 1 ms timestep, with the stage-1 `MapEngine`
-table as the engine; 16 × with a Python driver reading telemetry at 100 Hz; the drift environment
-runs at 16 × with random actions. MuJoCo 4.0.1, 28 degrees of freedom.
+17 × real time on one core (59 µs per step) at the 1 ms timestep, with the stage-1 `MapEngine`
+table as the engine; 14 × with a Python driver reading telemetry at 100 Hz; the drift environment
+runs at 15 × with random actions. MuJoCo 4.0.1, 28 degrees of freedom.
 
 Halving the timestep to 0.5 ms changes 0–100 km/h, the quarter mile, the 60–0 mph stop and the skidpad
-figure by 0.15 % at most (60–0 mph distance).
+figure by 0.56 % at most (60–0 mph distance).
 
 ### 8. Drift environment
 
@@ -424,7 +424,7 @@ What I think adds up to it, without being able to apportion it:
 ### Braking
 
 Inside the published spread (33.5 to 37.5 m from 60 mph; within 2 % of Car and Driver's 70–0),
-at 1.01 g on average from 60 mph. These are predictions: nothing was fitted to a braking figure. The
+at 1.02 g on average from 60 mph. These are predictions: nothing was fitted to a braking figure. The
 rear brakes do less than the tyres could take, because of the proportioning valve, as on the car.
 
 ### Handling
@@ -620,6 +620,8 @@ S-07, the Torsen's bias ratio, factory dyno curves, boost against time.
 ## Known limits
 
 * Flat, dry, uniform ground only (a grip factor per wheel is the only surface property).
+* There is no static friction: below about 2 m/s tyre forces are a smooth function of slip speed, so
+  a parked car on level ground stays put, but a steady push would move it slowly.
 * The tyre has no temperature, wear, pressure or turn-slip effects and no overturning moment, and its
   coefficients are estimates for a tyre nobody seems to have published data for.
 * Suspension hard points are estimates. Bushing compliance is not modelled except in the steering;
@@ -656,6 +658,10 @@ S-07, the Torsen's bias ratio, factory dyno curves, boost against time.
 * **The prototype's drift gains** spun the car in just over a second; its path-error gains have the
   opposite sign to what this car needs.
 * **ABS on slip thresholds alone**, with slow re-application, was no better than locked wheels.
+* **Camber thrust on a parked car.** The tyre model applied full camber thrust to wheels that were not
+  rolling; with the rear wheels' camber and toe-in that left a fraction of a newton pushing the car, and
+  it crept at 0.25 mm/s with the brakes off. Found by the standstill check stage 3 runs before training.
+  Camber thrust now fades out below 2 m/s of rolling speed; the results above moved by under 1 %.
 
 ## Files
 
