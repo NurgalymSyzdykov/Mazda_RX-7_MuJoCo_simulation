@@ -191,7 +191,7 @@ def plot_goal_grid() -> None:
         ("Time drifting, %", lambda r, b: 100 * cell(e["grid_across_seeds"], "drift_time", r, b)["mean"], "{:.0f}", (0, 100), False),
         ("Slip angle off target, deg", lambda r, b: cell(e["grid_across_seeds"], "slip_abs_error", r, b)["mean"], "{:.1f}", (0, 10), True),
         ("Distance from the line, m", lambda r, b: cell(e["grid_across_seeds"], "line_mean", r, b)["mean"], "{:.2f}", (0, 2), True),
-        ("Hand-written controller: success, %", lambda r, b: 100 * cell(e["grid"]["scripted"], "success_rate", r, b), "{:.0f}", (0, 100), False),
+        ("Scripted controller: success, %", lambda r, b: 100 * cell(e["grid"]["scripted"], "success_rate", r, b), "{:.0f}", (0, 100), False),
     )
     cmap = matplotlib.colors.LinearSegmentedColormap.from_list("blue", RAMP)
     fig, axes = plt.subplots(1, 5, figsize=(17.5, 4.9))
