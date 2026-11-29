@@ -1,0 +1,159 @@
+{
+  "geometry": {
+    "displacement_formula_cc": 654.7152052610355,
+    "displacement_measured_cc": [
+      654.6985855617979,
+      654.6985855617974,
+      654.6985855617978,
+      654.6985855617979,
+      654.6985855617974,
+      654.698585561798
+    ],
+    "v_min_cc": 81.8367943706249,
+    "v_max_cc": 736.5353799324253,
+    "compression_ratio_modelled": 9.000051695534157,
+    "compression_ratio_no_recess": 15.402641437593362,
+    "compression_ratio_ideal_trochoid": 18.28503050232255,
+    "recess_volume_cc": 36.3799531100404,
+    "volume_vs_sinusoid_max_err_cc": 0.019225986242280002,
+    "flank_vs_bruteforce_envelope_max_err_mm": 0.00011896931580157588
+  },
+  "mechanism": {
+    "rpm": 5000.0,
+    "rotor_to_shaft_speed_ratio_mean": [
+      0.33333333293371853,
+      0.33333333293371853
+    ],
+    "rotor_to_shaft_speed_ratio_min": 0.3333333004104067,
+    "rotor_to_shaft_speed_ratio_max": 0.3333333563550212,
+    "gear_constraint_error_max_rad": 4.5138854432025255e-08,
+    "apex_deviation_max_mm": 1.966826148149996e-06,
+    "apex_deviation_rms_mm": 8.038847736025932e-07,
+    "apex_samples": 5184,
+    "torque_jacobian_vs_pdv_max_err_nm": 1.1937117960769683e-11,
+    "torque_peak_nm": 686.4033517135799,
+    "power_strokes_per_rev_per_rotor": [
+      1.0,
+      1.0
+    ],
+    "firing_interval_deg_per_rotor": [
+      360.0768151167702,
+      360.0507086141537
+    ],
+    "firing_interval_deg_engine": 180.03616352932983,
+    "firing_interval_deg_engine_std": 0.05707775782247051,
+    "rear_minus_front_firing_phase_deg": 180.04115341085506,
+    "peak_pressure_angles_deg": [
+      0.0,
+      180.2,
+      360.3,
+      540.4,
+      720.5,
+      900.5,
+      1080.6,
+      1260.6
+    ],
+    "peak_pressure_rotor_sequence": [
+      "F",
+      "R",
+      "F",
+      "R",
+      "F",
+      "R",
+      "F",
+      "R"
+    ]
+  },
+  "performance": [
+    {
+      "rpm": 2000.0,
+      "throttle": 1.0,
+      "boost_bar": 0.0,
+      "torque_nm": 147.8987394845427,
+      "power_kw": 30.976290590633305,
+      "rpm_held": 2000.0291212754419,
+      "torque_cycle_solver_nm": 148.49574070340432,
+      "bsfc_g_kwh": 341.3831948558968,
+      "vol_eff": 0.7359356182310108,
+      "p_peak_bar": 34.61992367406896,
+      "friction_nm": 15.838770795690344
+    },
+    {
+      "rpm": 3000.0,
+      "throttle": 1.0,
+      "boost_bar": 0.69,
+      "torque_nm": 264.2728982313716,
+      "power_kw": 83.02485988562727,
+      "rpm_held": 3000.039036634213,
+      "torque_cycle_solver_nm": 264.6716371283825,
+      "bsfc_g_kwh": 352.96510947447405,
+      "vol_eff": 0.8162230303393601,
+      "p_peak_bar": 56.481227509647276,
+      "friction_nm": 20.944703905186046
+    },
+    {
+      "rpm": 5000.0,
+      "throttle": 1.0,
+      "boost_bar": 0.69,
+      "torque_nm": 294.25755465201627,
+      "power_kw": 154.07298789226962,
+      "rpm_held": 5000.00300396524,
+      "torque_cycle_solver_nm": 293.9955552474603,
+      "bsfc_g_kwh": 351.1840553855882,
+      "vol_eff": 0.9050842729509969,
+      "p_peak_bar": 63.15244124098483,
+      "friction_nm": 31.78140291625718
+    },
+    {
+      "rpm": 6500.0,
+      "throttle": 1.0,
+      "boost_bar": 0.627,
+      "torque_nm": 279.85015475153176,
+      "power_kw": 190.48749097644597,
+      "rpm_held": 6499.984067471719,
+      "torque_cycle_solver_nm": 279.1170919535555,
+      "bsfc_g_kwh": 364.83117716503966,
+      "vol_eff": 0.9296969035022764,
+      "p_peak_bar": 59.39797246830294,
+      "friction_nm": 40.456023864062516
+    },
+    {
+      "rpm": 4000.0,
+      "throttle": 1.0,
+      "boost_bar": 0.0,
+      "torque_nm": 179.31312595673168,
+      "power_kw": 75.11073246372607,
+      "rpm_held": 4000.012030487761,
+      "torque_cycle_solver_nm": 179.24669053783956,
+      "bsfc_g_kwh": 332.02720811567866,
+      "vol_eff": 0.8693021983162693,
+      "p_peak_bar": 41.10654692208582,
+      "friction_nm": 26.25877708649419
+    },
+    {
+      "rpm": 3000.0,
+      "throttle": 0.15,
+      "boost_bar": 0.0,
+      "torque_nm": 67.48697604792258,
+      "power_kw": 21.196590116068776,
+      "rpm_held": 2999.282787188095,
+      "torque_cycle_solver_nm": 66.33579278482526,
+      "bsfc_g_kwh": 361.24112644333354,
+      "vol_eff": 0.7376041710150278,
+      "p_peak_bar": 22.19459058333276,
+      "friction_nm": 20.940704586787085
+    }
+  ],
+  "speed": {
+    "timestep_s": 2.5e-05,
+    "steps_per_s": 1472.9895303392323,
+    "real_time_factor": 0.03682473825848081,
+    "mujoco_only_steps_per_s": 146208.56053648933,
+    "deg_per_step_at_6500rpm": 0.9750000000000001
+  },
+  "inertia": {
+    "effective_at_shaft_kgm2": 0.1134024806904373,
+    "rotating_assembly_kgm2": 0.10694973495930346,
+    "rotor_izz_kgm2": 0.020060530790102296
+  }
+}
