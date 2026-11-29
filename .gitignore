@@ -8,3 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Recorded simulation runs that the render scripts cache (regenerated on demand)
+stage1_engine/outputs/data/cache/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/

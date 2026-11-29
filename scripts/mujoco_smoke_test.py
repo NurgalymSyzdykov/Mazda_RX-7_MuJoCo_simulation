@@ -1,7 +1,7 @@
 """Minimal MuJoCo smoke test: a ball dropped onto a plane.
 
-    uv run main.py            # headless, prints the ball height
-    uv run main.py --view     # opens the interactive viewer
+    uv run scripts/mujoco_smoke_test.py            # headless, prints the ball height
+    uv run scripts/mujoco_smoke_test.py --view     # opens the interactive viewer
 """
 
 import sys
