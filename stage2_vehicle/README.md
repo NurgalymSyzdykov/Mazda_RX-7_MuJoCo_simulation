@@ -58,20 +58,24 @@ print(car.telemetry()["rpm"], car.boost)
 
 The stage-1 torque map must exist (`stage1_engine/outputs/data/torque_map.npz`; it is in the repository).
 
-To use a body model: put the glTF export in `assets/rx7_body/source/` and run
-`uv run python -I stage2_vehicle/scripts/convert_body.py`. The render scripts then use it and write
-to `outputs/videos_body_model/`; `--body procedural` forces the placeholder.
+The render scripts draw the car with the body model in `assets/rx7_body/` and write to
+`outputs/videos_body_model/`; `--body procedural` draws the placeholder body instead and writes to
+`outputs/videos/`. `uv run python -I stage2_vehicle/scripts/convert_body.py` rebuilds the converted
+meshes from `assets/rx7_body/source/`.
 
 ## Videos and plots
 
 | | |
 |---|---|
-| [outputs/videos/a_launch.mp4](outputs/videos/a_launch.mp4) | standing start and full-throttle run through the gears, with speed, rpm, boost and gear |
-| [outputs/videos/b_skidpad.mp4](outputs/videos/b_skidpad.mp4) | 200 ft skidpad: speed raised until the front tyres give up |
-| [outputs/videos/c_drift.mp4](outputs/videos/c_drift.mp4) | the scripted drift, 30 s on a 15 m circle |
+| [a_launch.mp4](outputs/videos_body_model/a_launch.mp4) | standing start and full-throttle run through the gears, with speed, rpm, boost and gear |
+| [b_skidpad.mp4](outputs/videos_body_model/b_skidpad.mp4) | 200 ft skidpad: speed raised until the front tyres give up |
+| [c_drift.mp4](outputs/videos_body_model/c_drift.mp4) | the scripted drift, 30 s on a 15 m circle |
 
-These three show the placeholder body. The same videos rendered with the body model you supplied are in
-`outputs/videos_body_model/`, which is not in git ([why](#the-body-model)).
+These are in `outputs/videos_body_model/` and show the RX-7 body model, which is third-party work
+under CC BY-NC-SA 4.0 ([credits and terms](#the-body-model)). The same three videos with a plain
+placeholder body are in `outputs/videos/`.
+
+![drift](outputs/videos_body_model/c_drift_still.png)
 
 Plots, all in [outputs/plots/](outputs/plots/): `validation.png` (simulation against road tests),
 `boost_response.png` and `boost_vs_rpm.png` (turbo behaviour), `wheel_torque_per_gear.png`,
@@ -146,16 +150,22 @@ S-07, so the shapes are estimates and the grip level is calibrated ([below](#cal
 ### The body model
 
 The body is visual only: masses and inertias are set explicitly. `scripts/convert_body.py` turns the
-glTF model you supplied into what MuJoCo needs: metres, x forward, z up, origin under the middle of the
-wheelbase, one OBJ per material with its texture, the wheel split out, re-centred on its axle, narrowed
-to the real tyre width and mirrored for the other side. Two things differ from the brief:
+glTF model into what MuJoCo needs: metres, x forward, z up, origin under the middle of the wheelbase,
+one OBJ per material with its texture, the wheel split out, re-centred on its axle, narrowed to the
+real tyre width and mirrored for the other side. Blender is not installed on this machine, so the
+conversion uses `trimesh`; the model is about 26,000 triangles, so nothing was decimated. Without the
+converted files the car is drawn with a procedural placeholder.
 
-* **Blender is not installed on this machine**, so the conversion uses `trimesh`. The model is about
-  26,000 triangles, so nothing was decimated.
-* **The model has no licence**: no licence file, and no author or licence fields inside the files. So
-  the model, its converted meshes (`assets/rx7_body/`) and videos rendered with it
-  (`outputs/videos_body_model/`) are kept out of git; this repository is public. Without the model the
-  car is drawn with a procedural placeholder, which is what the committed videos show.
+**Credit and licence.** The model is based on
+["2002 Mazda RX-7 Spirit-R"](https://sketchfab.com/3d-models/2002-mazda-rx-7-spirit-r-277e2569280d4c9fa3bc3a85bbc627f1)
+by [OUTPISTON](https://sketchfab.com/outpiston), licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), in the version prepared for the
+[rx7sim](https://www.aaroncendan.me/rx7sim) project, which is under the same licence. That licence
+asks for credit, forbids commercial use, and requires anything made from the model to be shared under
+the same terms. So two directories of this repository are CC BY-NC-SA 4.0 and say so in a
+`LICENSE.md` of their own: [assets/rx7_body/](assets/rx7_body/) (the model and the meshes converted
+from it) and [outputs/videos_body_model/](outputs/videos_body_model/) (videos and stills that show
+it). Nothing else here derives from the model.
 
 ## Acceptance checks
 
@@ -660,7 +670,7 @@ src/rx7_vehicle/
   env.py          Gymnasium drift environment            viz.py         camera, gauges, tyre marks
   bodymesh.py     conversion and loading of the visual body
 scripts/          run_checks, make_plots, render_*, build_assets, calibrate, convert_body, report_tables
-assets/           rx7_fd3s.xml (the model, placeholder body), hard_points.json
-outputs/          data/checks.json, data/logs/*.npz, plots/, videos/
+assets/           rx7_fd3s.xml (the model, placeholder body), hard_points.json, rx7_body/ (visual body, CC BY-NC-SA 4.0)
+outputs/          data/checks.json, data/logs/*.npz, plots/, videos/, videos_body_model/ (CC BY-NC-SA 4.0)
 tests/            test_powertrain, test_suspension, test_tyre, test_car, test_env
 ```

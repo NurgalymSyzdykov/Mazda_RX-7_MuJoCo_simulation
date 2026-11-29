@@ -3,7 +3,7 @@
     uv run python -I stage2_vehicle/scripts/convert_body.py [source_dir] [output_dir]
 
 Defaults: stage2_vehicle/assets/rx7_body/source -> stage2_vehicle/assets/rx7_body.
-The model is third-party and came without a licence file, so that directory is git-ignored.
+The model is third-party work under CC BY-NC-SA 4.0; see stage2_vehicle/assets/rx7_body/LICENSE.md.
 """
 
 import sys

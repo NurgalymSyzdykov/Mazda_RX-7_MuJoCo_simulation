@@ -21,8 +21,8 @@ OUTPUTS = Path(__file__).resolve().parents[2] / "outputs"
 
 
 def video_dir(body: str) -> Path:
-    """Where a video goes.  Renders of the user-supplied body model are kept apart (and out of git,
-    like the model itself, which came without a licence); ``videos`` holds the placeholder body."""
+    """Where a video goes.  Renders that show the third-party body model are kept in their own
+    directory, because they carry its licence (CC BY-NC-SA 4.0); ``videos`` holds the placeholder body."""
     from . import bodymesh
 
     uses_model = body == "mesh" or (body == "auto" and bodymesh.available())

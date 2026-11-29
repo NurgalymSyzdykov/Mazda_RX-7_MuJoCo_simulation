@@ -12,9 +12,11 @@ pop-up headlights) with y up and z forward.  ``convert`` turns it into what MuJo
 Blender is not installed on this machine, so the conversion is done with trimesh instead.
 The model is about 26 000 triangles in total, so nothing is decimated.
 
-The mesh is visual only; masses and inertias are set explicitly in ``mjcf``.  The model came
-without a licence file, so it is kept out of git; without it the car falls back to a
-procedural body.
+The mesh is visual only; masses and inertias are set explicitly in ``mjcf``.  Without the
+converted files the car falls back to a procedural body.
+
+The model is third-party work under CC BY-NC-SA 4.0 ("2002 Mazda RX-7 Spirit-R" by OUTPISTON, in the
+version prepared for the rx7sim project); credits and terms are in ``assets/rx7_body/LICENSE.md``.
 """
 
 from __future__ import annotations

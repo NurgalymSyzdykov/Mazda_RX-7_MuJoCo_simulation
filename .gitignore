@@ -15,9 +15,3 @@ stage1_engine/outputs/data/cache/
 # Tool caches
 .pytest_cache/
 .ruff_cache/
-
-# Third-party RX-7 body model supplied by the user. It came without a licence file, so neither the
-# source glTF nor the converted meshes are redistributed here. See stage2_vehicle/README.md.
-stage2_vehicle/assets/rx7_body/
-# ... and neither are renders that show it
-stage2_vehicle/outputs/videos_body_model/

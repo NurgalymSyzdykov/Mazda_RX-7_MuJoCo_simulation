@@ -37,3 +37,14 @@ stage2_vehicle/
 
 Stage 2 imports `rx7_engine` from stage 1 and uses its torque map; stage 3 will import
 `rx7_vehicle.env.DriftCircleEnv` from stage 2.
+
+## Third-party material
+
+The RX-7 body drawn in stage 2 is based on
+["2002 Mazda RX-7 Spirit-R"](https://sketchfab.com/3d-models/2002-mazda-rx-7-spirit-r-277e2569280d4c9fa3bc3a85bbc627f1)
+by [OUTPISTON](https://sketchfab.com/outpiston), in the version prepared for the
+[rx7sim](https://www.aaroncendan.me/rx7sim) project, licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The model, the meshes converted
+from it (`stage2_vehicle/assets/rx7_body/`) and the videos that show it
+(`stage2_vehicle/outputs/videos_body_model/`) are shared under that licence: credit, no commercial
+use, same licence for anything made from them. Each directory has a `LICENSE.md` with the details.
