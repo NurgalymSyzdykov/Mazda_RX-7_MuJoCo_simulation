@@ -60,7 +60,7 @@ The stage-1 torque map must exist (`stage1_engine/outputs/data/torque_map.npz`; 
 
 The render scripts draw the car with the body model in `assets/rx7_body/` and write to
 `outputs/videos_body_model/`; `--body procedural` draws the placeholder body instead and writes to
-`outputs/videos/`. `uv run python -I stage2_vehicle/scripts/convert_body.py` rebuilds the converted
+`outputs/videos/`, which is not kept in git. `uv run python -I stage2_vehicle/scripts/convert_body.py` rebuilds the converted
 meshes from `assets/rx7_body/source/`.
 
 ## Videos and plots
@@ -72,8 +72,7 @@ meshes from `assets/rx7_body/source/`.
 | [c_drift.mp4](outputs/videos_body_model/c_drift.mp4) | the scripted drift, 30 s on a 15 m circle |
 
 These are in `outputs/videos_body_model/` and show the RX-7 body model, which is third-party work
-under CC BY-NC-SA 4.0 ([credits and terms](#the-body-model)). The same three videos with a plain
-placeholder body are in `outputs/videos/`.
+under CC BY-NC-SA 4.0 ([credits and terms](#the-body-model)).
 
 ![drift](outputs/videos_body_model/c_drift_still.png)
 
@@ -671,6 +670,6 @@ src/rx7_vehicle/
   bodymesh.py     conversion and loading of the visual body
 scripts/          run_checks, make_plots, render_*, build_assets, calibrate, convert_body, report_tables
 assets/           rx7_fd3s.xml (the model, placeholder body), hard_points.json, rx7_body/ (visual body, CC BY-NC-SA 4.0)
-outputs/          data/checks.json, data/logs/*.npz, plots/, videos/, videos_body_model/ (CC BY-NC-SA 4.0)
+outputs/          data/checks.json, data/logs/*.npz, plots/, videos_body_model/ (CC BY-NC-SA 4.0)
 tests/            test_powertrain, test_suspension, test_tyre, test_car, test_env
 ```

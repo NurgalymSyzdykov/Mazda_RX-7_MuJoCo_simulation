@@ -12,4 +12,5 @@ The model was converted for MuJoCo as described in `assets/rx7_body/LICENSE.md`.
 Because they show that model, these videos and stills are shared under the
 [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/):
 credit the authors as above, no commercial use, and share anything made from them under the same
-licence. The videos in `outputs/videos/` use the placeholder body and are not affected.
+licence. Videos rendered with the placeholder body (`--body procedural`) do not show the model and are
+not affected.
