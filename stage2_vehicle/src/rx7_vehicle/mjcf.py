@@ -292,13 +292,14 @@ def build_car(spec: CarSpec | None = None, engine: EngineSpec | None = None, opt
     {asset_xml}
   </asset>
   <worldbody>
-    <light name="sun" pos="0 0 80" dir="0.25 0.35 -1" directional="true" castshadow="true" diffuse="0.75 0.75 0.72"
-           specular="0.25 0.25 0.25"/>
     <geom name="ground" type="plane" size="600 600 0.1" material="asphalt"/>
     {opts.extra_world}
     <body name="chassis" pos="{_f((0, 0, spec.cg_height))}">
       <freejoint name="root"/>
       <inertial pos="{_f(mm.sprung_pos)}" mass="{_f(mm.sprung_mass)}" diaginertia="{_f(mm.sprung_inertia)}"/>
+      <!-- the sun travels with the car (fixed direction), so that the shadow map always covers it -->
+      <light name="sun" mode="trackcom" pos="-20 -28 80" dir="0.25 0.35 -1" directional="true" castshadow="true"
+             diffuse="0.75 0.75 0.72" specular="0.25 0.25 0.25"/>
       <camera name="chase" mode="trackcom" pos="-6.5 -3.2 2.2" xyaxes="0.44 -0.9 0 0.23 0.11 0.97"/>
       <camera name="top" mode="track" pos="0 0 30" xyaxes="1 0 0 0 1 0"/>
       <camera name="onboard" mode="fixed" pos="{_f(loc((-0.35, 0.36, 1.02)))}" xyaxes="0 -1 0 0.08 0 1" fovy="60"/>
@@ -345,12 +346,18 @@ def procedural_body(spec: CarSpec, origin: np.ndarray) -> str:
         p = np.asarray(pos, dtype=float) - origin
         return f'<geom type="ellipsoid" pos="{_f(p)}" size="{_f(size)}" rgba="{rgba}" group="1"/>'
 
-    red, glass, black = "0.70 0.06 0.08 1", "0.10 0.12 0.15 0.9", "0.08 0.08 0.09 1"
-    hw = 0.5 * spec.width
+    red, glass, black = "0.70 0.06 0.08 1", "0.10 0.12 0.15 0.92", "0.08 0.08 0.09 1"
+    hw, hl, a = 0.5 * spec.width, 0.5 * spec.length, 0.5 * spec.wheelbase
+    x0 = 0.5 * (0.5 * spec.length - a - (0.5 * spec.length - a + 0.12))        # body sits slightly rearward of the axles' middle
     return "\n      ".join([
-        ell((0.05, 0, 0.50), (0.5 * spec.length, hw, 0.33), red),             # main shell
-        ell((-0.30, 0, 0.86), (0.95, 0.62, 0.36), glass),                     # glasshouse
-        ell((-0.32, 0, 0.90), (0.62, 0.56, 0.33), red),                       # roof
-        box((0.0, 0, 0.19), (0.5 * spec.length - 0.25, hw - 0.06, 0.05), black),   # floor
-        box((-2.02, 0, 0.86), (0.08, 0.62, 0.012), red),                      # rear wing
+        box((x0, 0, 0.44), (hl - 0.30, hw - 0.10, 0.20), red),                 # lower body between the wheels' outer faces
+        ell((x0 + hl - 0.55, 0, 0.44), (0.55, hw - 0.10, 0.20), red),          # rounded nose
+        ell((x0 - hl + 0.50, 0, 0.47), (0.50, hw - 0.10, 0.23), red),          # rounded tail
+        ell((x0 + 0.75, 0, 0.60), (1.05, hw - 0.16, 0.10), red),               # bonnet crown
+        ell((x0 - 0.35, 0, 0.78), (0.92, hw - 0.24, 0.32), glass),             # glasshouse
+        ell((x0 - 0.42, 0, 0.86), (0.55, hw - 0.30, 0.27), red),               # roof
+        box((x0, 0, 0.20), (hl - 0.40, hw - 0.14, 0.04), black),               # floor
+        box((x0 - hl + 0.22, 0, 0.93), (0.09, hw - 0.20, 0.012), red),         # rear wing ...
+        box((x0 - hl + 0.24, hw - 0.30, 0.80), (0.05, 0.015, 0.13), red),      # ... on two posts
+        box((x0 - hl + 0.24, -(hw - 0.30), 0.80), (0.05, 0.015, 0.13), red),
     ])
