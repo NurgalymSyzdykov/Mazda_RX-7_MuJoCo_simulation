@@ -17,6 +17,7 @@ from __future__ import annotations
 import math
 import sys
 
+import rx7_rl  # noqa: F401  (selects the EGL renderer; has to come before mujoco)
 import mujoco
 import numpy as np
 from PIL import Image
@@ -88,7 +89,7 @@ def film(name: str, title: str, subtitle: str, kwargs: dict, policy, force: dict
     OUT.mkdir(parents=True, exist_ok=True)
     obs, info = env.reset(seed=ev.EVAL_SEED0)
     goals = list(goals or [])
-    with viz.VideoWriter(OUT / f"{name}.mp4", W, H, fps=FPS) as vw:
+    with viz.VideoWriter(OUT / f"{name}.mp4", W, H, fps=FPS, crf=24) as vw:
         done, k = False, 0
         while not done:
             while goals and env.steps * env.control_dt >= goals[0][0]:
@@ -131,7 +132,7 @@ def film_comparison(name: str, kwargs: dict, policy, grip: float, seconds: float
         sides.append(dict(who=who, env=env, shot=shot, obs=obs, ctrl=ctrl, done=False, note="", last=None, info=None))
     labels = {"scripted": "Hand-written controller (stage 2)", "agent": "RL agent (task b)"}
     OUT.mkdir(parents=True, exist_ok=True)
-    with viz.VideoWriter(OUT / f"{name}.mp4", W, h, fps=FPS) as vw:
+    with viz.VideoWriter(OUT / f"{name}.mp4", W, h, fps=FPS, crf=24) as vw:
         for step_i in range(int(seconds / 0.05)):
             for s in sides:
                 env = s["env"]
