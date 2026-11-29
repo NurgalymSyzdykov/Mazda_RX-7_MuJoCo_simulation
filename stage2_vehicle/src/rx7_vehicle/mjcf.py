@@ -6,14 +6,15 @@ Design frame: x forward, y left, z up, origin on the ground under the middle of 
 The ``chassis`` body frame sits at the centre of gravity of the curb car (no driver), so the
 free joint's velocity is the CG velocity that sideslip is defined at.
 
-Mechanism (29 degrees of freedom)
----------------------------------
+Mechanism (28 joint coordinates, less 12 link constraints)
+----------------------------------------------------------
 * ``root``            free joint of the chassis
 * per corner          lower A-arm on a hinge (carries the spring, damper and anti-roll bar),
                       upright on a ball joint at the lower ball joint, wheel on a hinge.
                       The upper A-arm and the tie rod are massless distance constraints
-                      (spatial tendons held at fixed length), which leaves exactly two freedoms
-                      per corner: suspension travel and wheel spin.
+                      (spatial tendons held at fixed length: two for the arm, one for the rod),
+                      which leaves two freedoms per corner: suspension travel and wheel spin
+                      (the front tie rods end on the rack, so those wheels also steer).
 * ``rack``            steering rack on a slider, moved by a position servo
 * ``engine``          the flywheel: a hinge about the car's x-axis carrying the engine-side inertia
 

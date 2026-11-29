@@ -116,7 +116,8 @@ def test_coast_down_matches_the_road_load_equation(car):
 
 
 def test_in_gear_acceleration_matches_torque_and_inertia(car):
-    """Third gear, full throttle: F = T G eta / r - losses, on the car's mass plus rotating parts."""
+    """Third gear, full throttle: F = T G eta / r - losses, on the car's mass plus rotating parts.
+    The radius is the tyre's effective rolling radius (the same one that sets engine speed for a road speed)."""
     sp, d = car.spec, car.spec.driveline
     G3 = d.gears[2] * d.final_drive
     car.auto = False
@@ -131,18 +132,18 @@ def test_in_gear_acceleration_matches_torque_and_inertia(car):
         v1, t1 = car.speed, car.data.time
     finally:
         car.auto = True
-    v, r, m, te = 0.5 * (v0 + v1), sp.loaded_radius, sp.test_mass, float(np.mean(torque))
     a, t = sp.aero, sp.tyre
+    v, m, te = 0.5 * (v0 + v1), sp.test_mass, float(np.mean(torque))
+    r = t.radius - (m * G / 4 / t.k_vert) / 3.0
     resist = (0.5 * RHO_AIR * a.cd * a.frontal_area * v * v + (t.rr0 + t.rr2 * v * v) * m * G
               + (d.drag_torque + d.drag_speed * v / r) / r)
     i_drive = car.inertia["engine_side"] + car.inertia["gearbox_input"]
     m_eff = m + 4 * sp.wheel_spin_inertia / r**2 + i_drive * G3**2 / r**2
-    # the engine's own inertia is on the far side of the measured flywheel torque... include it once
     expect = (te * G3 * d.eff_gear * d.eff_final / r - resist) / m_eff
-    assert (v1 - v0) / (t1 - t0) == pytest.approx(expect, rel=0.04)
+    assert (v1 - v0) / (t1 - t0) == pytest.approx(expect, rel=0.02)
     # no slip between engine and wheels with the clutch up
     wheel = 0.5 * (car.data.qvel[car.spin_dofs[2]] + car.data.qvel[car.spin_dofs[3]])
-    assert car.rpm == pytest.approx(wheel * G3 * RPM, rel=2e-3)
+    assert car.rpm == pytest.approx(wheel * G3 * RPM, rel=5e-4)
 
 
 # -------------------------------------------------------------------------------- driveline

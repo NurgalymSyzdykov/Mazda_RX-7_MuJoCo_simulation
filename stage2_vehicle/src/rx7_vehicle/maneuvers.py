@@ -35,7 +35,7 @@ def static(car: Vehicle) -> dict:
                 ride_height_error_mm=float(1e3 * (tel["z"] - car.spec.cg_height)))
 
 
-def acceleration(car: Vehicle, t_end: float = 40.0, launch_rpm: float = 5000.0, slip_target: float = 0.12) -> dict:
+def acceleration(car: Vehicle, t_end: float = 40.0, launch_rpm: float | None = None, slip_target: float = 0.12) -> dict:
     """Standing start through the gears at full throttle.
 
     The driver holds the clutch down at ``launch_rpm``, slips the clutch so that the rear tyres
@@ -44,7 +44,7 @@ def acceleration(car: Vehicle, t_end: float = 40.0, launch_rpm: float = 5000.0, 
     """
     car.reset()
     d = car.spec.driveline
-    drv = dr.LaunchDriver(d.gears[0] * d.final_drive, launch_rpm, slip_target, d.clutch_bite)
+    drv = dr.LaunchDriver(d.gears[0] * d.final_drive, launch_rpm or d.launch_rpm, slip_target, d.clutch_bite)
     hold = dr.HeadingHold()
     for _ in range(int(2.0 / DT)):                 # rev up against the open clutch
         thr, clutch = drv(car.telemetry(), DT, go=False)

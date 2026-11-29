@@ -98,3 +98,24 @@ def test_idle_holds_and_fuel_cut_limits_revs(bench):
 def test_engine_braking_on_overrun(bench):
     bench.reset(5000)
     assert bench.settle(0.0, 5000.0, 1.0) < -20.0
+
+
+def test_pulsation_flag_adds_ripple_without_changing_the_mean():
+    smooth, pulsing = pt.EngineBench(), pt.EngineBench(pulsation=True)
+    for b in (smooth, pulsing):
+        b.reset(5000)
+        b.settle(1.0, 5000.0, 3.0)
+    a = np.array([smooth.step(1.0, rpm_hold=5000.0) for _ in range(600)])
+    p = np.array([pulsing.step(1.0, rpm_hold=5000.0) for _ in range(600)])
+    assert np.ptp(a) < 0.5                                   # off by default: steady torque
+    assert np.ptp(p) > 50.0                                  # on: the firing pulses show
+    assert p.mean() == pytest.approx(a.mean(), rel=0.03)
+
+
+def test_rated_power_cap_only_acts_above_the_power_peak():
+    capped, raw = pt.EngineBench(), pt.EngineBench(engine=pt.EngineSpec(rated_power_cap=False))
+    for rpm in (3000.0, 5000.0, 6400.0):
+        assert capped.settle(1.0, rpm, 4.0) == pytest.approx(raw.settle(1.0, rpm, 4.0), abs=1e-6)
+    t_cap, t_raw = capped.settle(1.0, 7500.0, 4.0), raw.settle(1.0, 7500.0, 4.0)
+    assert t_cap * 7500.0 / pt.RPM == pytest.approx(190.0e3, rel=2e-3)
+    assert t_raw > t_cap + 10.0

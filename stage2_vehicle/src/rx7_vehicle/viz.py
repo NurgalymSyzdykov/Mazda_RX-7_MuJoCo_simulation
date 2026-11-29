@@ -77,7 +77,7 @@ class TyreMarks:
             # how far past the grip peak the tyre is working: combined slip against its peak values
             sliding = math.hypot(o[tyre.KAPPA, i] / 0.11, math.tan(o[tyre.ALPHA, i]) / 0.10)
             p = car.data.xpos[car.wheel_bids[i]].copy()
-            p[2] = 0.004
+            p[2] = 0.008                         # just above anything painted on the ground
             if sliding > 1.0 / self.threshold and self._last[i] is not None:
                 if np.linalg.norm(p - self._last[i]) > 0.06:
                     self.marks.append((self._last[i], p, min(0.25 + 0.12 * sliding, 0.8)))
@@ -177,7 +177,7 @@ def gauges(c: Canvas, tel: dict, extra: list[tuple[str, str]] | None = None, bra
     w, h = c.img.size
     k = w / 1920.0
     x0, y0 = 40 * k, h - 300 * k
-    c.panel([x0, y0, x0 + 930 * k, y0 + 270 * k], fill=(255, 255, 255, 222), radius=int(14 * k))
+    c.panel([x0, y0, x0 + 970 * k, y0 + 270 * k], fill=(255, 255, 255, 222), radius=int(14 * k))
     kmh = tel["speed"] * 3.6
     _arc_gauge(c, (x0 + 150 * k, y0 + 140 * k), 88 * k, kmh, 280.0, "km/h", f"{kmh:.0f}", (0, 70, 140, 210, 280), k=k)
     rpm = tel["rpm"]
@@ -186,7 +186,7 @@ def gauges(c: Canvas, tel: dict, extra: list[tuple[str, str]] | None = None, bra
     psi = max(tel["boost"], 0.0) / PSI
     _arc_gauge(c, (x0 + 690 * k, y0 + 140 * k), 88 * k, psi, 12.0, "boost, psi", f"{psi:.1f}", (0, 4, 8, 12), colour=BOOST, k=k)
     # gear and pedals
-    gx = x0 + 835 * k
+    gx = x0 + 878 * k
     c.text((gx, y0 + 34 * k), "gear", int(19 * k), color=INK_2, anchor="mm")
     g = tel["gear_engaged"]
     c.text((gx, y0 + 88 * k), "N" if g == 0 else ("R" if g < 0 else str(g)), int(62 * k), bold=True, anchor="mm")
@@ -197,7 +197,7 @@ def gauges(c: Canvas, tel: dict, extra: list[tuple[str, str]] | None = None, bra
         if val > 0.01:
             c.draw.rounded_rectangle([bx, by, bx + 120 * k * min(val, 1.0), by + 12 * k], radius=int(6 * k), fill=col)
     if extra:
-        ex = x0 + 960 * k
+        ex = x0 + 1000 * k
         c.panel([ex, y0, ex + 430 * k, y0 + (26 + 44 * len(extra)) * k], fill=(255, 255, 255, 222), radius=int(14 * k))
         for i, (label, value) in enumerate(extra):
             c.text((ex + 22 * k, y0 + (22 + 44 * i) * k), label, int(22 * k), color=INK_2)

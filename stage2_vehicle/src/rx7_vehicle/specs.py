@@ -7,6 +7,7 @@ Every number is SI.  ``PROVENANCE`` tags each field:
 * ``derived``    - computed from published figures
 * ``estimate``   - a judgement call; nothing reliable found
 * ``calibrated`` - tuned so the model reproduces a published behaviour (named in the README)
+* ``choice``     - a setting of the simulation or of the test driver, not a property of the car
 
 Engine and turbo data live in ``powertrain.EngineSpec`` and ``turbo.TurboSpec``.
 """
@@ -44,7 +45,7 @@ class DrivelineSpec:
     # automatic test driver
     auto_upshift_rpm: float = 7800.0
     auto_downshift_rpm: float = 3000.0
-    launch_rpm: float = 4500.0
+    launch_rpm: float = 5000.0
 
     @property
     def clutch_capacity(self) -> float:
@@ -91,15 +92,19 @@ class TyreSpec:
     v_low: float = 2.0                    # low-speed regularisation [m/s]
     # rolling resistance f = rr0 + rr2 * v^2 (v in m/s): generic passenger-tyre formula at 2.2 bar
     pressure_bar: float = 2.2
-    rr_alt: tuple[float, float] = (0.0136, 5.18e-7)   # Wong's fit for radial tyres, for the sensitivity study
+    # two other published fits, for the sensitivity study (rr0, rr2 with v in m/s):
+    rr_alt: tuple[float, float] = (0.0136, 5.18e-7)        # Wong: 0.0136 + 0.4e-7 V^2, V in km/h (meant for up to 150 km/h)
+    rr_stuttgart: tuple[float, float] = (0.010, 1.04e-5)   # f0 + 3.24 fs (V / 100 mph)^2.5 with f0 = 0.010, fs = 0.005
+    #                                                        (Gillespie), as a v^2 curve through its value at 256 km/h
+    rr_override: tuple[float, float] | None = None    # (rr0, rr2) to use instead of the pressure formula
 
     @property
     def rr0(self) -> float:
-        return 0.005 + 0.01 / self.pressure_bar
+        return self.rr_override[0] if self.rr_override else 0.005 + 0.01 / self.pressure_bar
 
     @property
     def rr2(self) -> float:
-        return 0.0095 / self.pressure_bar / (100.0 / 3.6) ** 2
+        return self.rr_override[1] if self.rr_override else 0.0095 / self.pressure_bar / (100.0 / 3.6) ** 2
 
 
 @dataclass(frozen=True)
@@ -343,3 +348,42 @@ _p("estimate", "starting values for a 1993 ultra-high-performance street tyre; t
    "the lateral one, as is usual in published Magic Formula data sets", "tyre.mu_y_prior", "tyre.mu_x_prior")
 _p("literature", "generic formula for passenger tyres (engineeringtoolbox.com): 0.005 + (0.01 + 0.0095 (v/100 km/h)^2) / p[bar]",
    "tyre.rr_alt")
+
+# ---- the rest: estimates, with the reasoning, and choices
+_p("choice", "one 75 kg driver, as in most road tests; no passenger, full tank assumed in the curb weight", "driver_mass")
+_p("estimate", "left-hand drive: seat a little behind mid-wheelbase, 0.36 m left of the centreline, hip height 0.40 m", "driver_pos")
+_p("estimate", "typical of a firm road damper; R1 dampers are stiffer than the base car's but no curves were found",
+   "damping_ratio_front", "damping_ratio_rear")
+_p("published", f"{SH}", "arb_front.d_outer", "arb_rear.d_outer")
+_p("literature", "bore of the hollow bars, from Racing Beat via robrobinette.com", "arb_front.d_inner", "arb_rear.d_inner")
+_p("estimate", "bar geometry measured off photographs; the efficiency allows for bushings and bending of the arms",
+   "arb_front.length", "arb_front.lever", "arb_front.motion_ratio", "arb_front.efficiency",
+   "arb_rear.length", "arb_rear.lever", "arb_rear.motion_ratio", "arb_rear.efficiency")
+_p("estimate", "typical sports-car travel to the bump and droop stops", "bump_travel", "droop_travel")
+_p("choice", "how fast the scripted drivers can turn the wheel", "handwheel_rate")
+_p("estimate", "typical of a 225/50R16 at 2.2 bar", "tyre.k_vert", "tyre.c_vert")
+_p("choice", "reference load of the tyre data: a quarter of the test weight", "tyre.fz0")
+_p("estimate", "Magic Formula shape and stiffness typical of a low-profile performance street tyre (compare the data "
+   "sets in Pacejka, Tyre and Vehicle Dynamics)", "tyre.load_sens", "tyre.cy", "tyre.ey", "tyre.ky_max", "tyre.ky_load",
+   "tyre.camber_stiffness", "tyre.cx", "tyre.ex", "tyre.kx", "tyre.relax_x", "tyre.relax_y", "tyre.trail")
+_p("choice", "numerical: slip is computed against at least this speed", "tyre.v_low")
+_p("literature", "the formula Gillespie quotes (Fundamentals of Vehicle Dynamics): f0 + 3.24 fs (V/100 mph)^2.5, with "
+   "f0 = 0.010 and fs = 0.005 as I remember its chart for this pressure (low confidence); used only for sensitivity",
+   "tyre.rr_stuttgart")
+_p("choice", "switch for the sensitivity study", "tyre.rr_override")
+_p("estimate", "typical semi-metallic road pad", "brakes.pad_mu")
+_p("derived", "294 mm disc less half the pad height", "brakes.eff_radius")
+_p("estimate", "what a hard push gives; Mazda's check value is at least 7,750 kPa at 200 N on the pedal", "brakes.max_pressure")
+_p("estimate", "", "brakes.apply_time", "brakes.handbrake_torque")
+_p("estimate", "Mazda publishes the ABS layout, not its logic; chosen by a sweep for short stops on dry and slippery surfaces",
+   "brakes.abs_slip_on", "brakes.abs_slip_off", "brakes.abs_drop", "brakes.abs_hold_time", "brakes.abs_build_rate",
+   "brakes.abs_min_speed")
+_p("estimate", "organic facing on cast iron; with the published clamp load and disc size this gives 457 Nm capacity, "
+   "1.55 times peak engine torque", "driveline.clutch_mu")
+_p("estimate", "", "driveline.clutch_bite", "driveline.diff_preload")
+_p("estimate", "a quick manual shift: 0.25 s out of gear plus 0.15 s letting the clutch up", "driveline.shift_time",
+   "driveline.engage_time")
+_p("estimate", "bearings, seals and oil churning; small next to the mesh losses", "driveline.drag_torque", "driveline.drag_speed")
+_p("choice", "the test driver: shift just under the 8000 rpm red line, launch at 5000 rpm", "driveline.auto_upshift_rpm",
+   "driveline.auto_downshift_rpm", "driveline.launch_rpm")
+_p("choice", "1 ms; halving it changes the results by under 1 % (see the README)", "timestep")

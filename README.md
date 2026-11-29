@@ -6,7 +6,7 @@ A three-stage project. Each stage lives in its own directory and is a member of 
 | Stage | Directory | Status |
 |---|---|---|
 | 1. The 13B-REW twin-rotor Wankel engine, simulated and visualised | [stage1_engine/](stage1_engine/) | done |
-| 2. That engine in a full RX-7 vehicle simulation | `stage2_vehicle/` | not started |
+| 2. That engine in a full RX-7 vehicle simulation | [stage2_vehicle/](stage2_vehicle/) | done |
 | 3. An RL agent that drifts the car | `stage3_drift/` | not started |
 
 ## Setup
@@ -16,7 +16,8 @@ uv sync                                    # Python 3.12, MuJoCo 4, and the stag
 uv run scripts/mujoco_smoke_test.py        # checks that MuJoCo works
 ```
 
-Start with [stage1_engine/README.md](stage1_engine/README.md).
+Then read [stage1_engine/README.md](stage1_engine/README.md) and [stage2_vehicle/README.md](stage2_vehicle/README.md).
+`uv run pytest` runs the tests of both stages.
 
 ## Layout
 
@@ -29,6 +30,10 @@ stage1_engine/
   assets/               generated meshes and MJCF models
   outputs/              videos, plots, data
   tests/
+stage2_vehicle/
+  src/rx7_vehicle/      the car: turbos, driveline, chassis, tyres, drivers, drift environment
+  scripts/, assets/, outputs/, tests/     as in stage 1
 ```
 
-Later stages get the same shape and import `rx7_engine` from stage 1.
+Stage 2 imports `rx7_engine` from stage 1 and uses its torque map; stage 3 will import
+`rx7_vehicle.env.DriftCircleEnv` from stage 2.

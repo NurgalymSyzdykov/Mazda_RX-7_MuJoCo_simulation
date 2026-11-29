@@ -134,26 +134,31 @@ class CircleDriver:
 
 
 class DriftController:
-    """Hand-tuned steady-state drift on a circle (adapted from the rx7sim prototype).
+    """Hand-written steady-state drift on a circle (adapted from the rx7sim prototype).
 
-    Initiation: turn in, full throttle and a short handbrake pull.  Then the steering puts the
+    Initiation: turn in, part throttle and a short handbrake pull.  Then the steering puts the
     front tyres at a small slip angle relative to where the front axle is actually going
     (countersteer appears by itself), with yaw-rate, heading and path feedback; the throttle
-    holds the sideslip angle by controlling rear wheelspin.
+    holds the sideslip angle by controlling rear wheelspin, and trims speed to stay on the line.
 
     The circle has its centre at (0, direction * radius); the car starts at the origin heading +x.
     """
 
-    DEFAULTS = dict(t_init=0.55, steer_init=0.45, thr_init=1.0, t_handbrake=0.35, alpha_front=0.08, k_path=0.012,
-                    k_heading=0.35, k_yaw=0.9, thr_ff=0.42, k_beta=2.6, beta_ref=math.radians(28.0), k_v=0.10,
-                    v_ref=10.5)
+    # Gains for a 30 degree drift on a 15 m circle in second gear.  Started from the prototype's values
+    # and refined by a random search (two rounds, about 300 trials) that scored time held, distance
+    # from the line and steadiness of the slip angle at tyre grip 0.9, 1.0 and 1.1 times nominal.
+    # They are plain numbers for a hand-written control law, not a learned policy.
+    DEFAULTS = dict(t_init=0.40, steer_init=0.36, thr_init=0.30, t_handbrake=0.30, alpha_front=0.095, k_path=-0.0055,
+                    k_path_i=-0.009, k_heading=1.2, k_yaw=0.84, thr_ff=0.10, k_beta=2.2, beta_ref=math.radians(30.0),
+                    k_v=0.27, v_ref=11.6, k_v_path=0.0)
 
     def __init__(self, radius: float, steer_for_angle, a_front: float, direction: int = 1, **gains):
         """``steer_for_angle`` maps a road-wheel angle [rad] to a steer command (``Vehicle.steer_for_angle``);
         ``a_front`` is the distance from the CG to the front axle."""
         self.R, self.s, self.a, self.steer_for_angle = radius, direction, a_front, steer_for_angle
         self.P = {**self.DEFAULTS, **gains}
-        self.t0 = None
+        self.t0 = self.t_prev = None
+        self.ie = 0.0
 
     def errors(self, tel: dict) -> tuple[float, float]:
         """(distance outside the circle, heading error of the velocity vector)."""
@@ -166,17 +171,23 @@ class DriftController:
     def __call__(self, tel: dict) -> Controls:
         P, s, R = self.P, self.s, self.R
         if self.t0 is None:
-            self.t0 = tel["t"]
-        t = tel["t"] - self.t0
+            self.t0 = self.t_prev = tel["t"]
+        t, dt = tel["t"] - self.t0, tel["t"] - self.t_prev
+        self.t_prev = tel["t"]
         if t < P["t_init"]:
             return Controls(steer=s * P["steer_init"], throttle=P["thr_init"],
                             handbrake=1.0 if t < P["t_handbrake"] else 0.0)
         # mirror into the counter-clockwise frame
         vx, vy, wz, beta, v = tel["vx"], s * tel["vy"], s * tel["yaw_rate"], s * tel["beta"], tel["speed"]
         e, he = self.errors(tel)
+        self.ie = min(max(self.ie + e * dt, -6.0), 6.0)
         front_dir = math.atan2(vy + self.a * wz, max(vx, 1.0))        # where the front axle is heading
-        delta = front_dir + P["alpha_front"] - P["k_path"] * e - P["k_heading"] * he + P["k_yaw"] * (v / R - wz)
-        thr = P["thr_ff"] + P["k_beta"] * (P["beta_ref"] - abs(beta)) + P["k_v"] * (P["v_ref"] - v)
+        # (the path gains are negative: outside the line, turn in more)
+        delta = (front_dir + P["alpha_front"] - P["k_path"] * e - P["k_path_i"] * self.ie - P["k_heading"] * he
+                 + P["k_yaw"] * (v / R - wz))
+        # outside the line: slow down a little, which tightens the circle at the same yaw rate
+        v_ref = P["v_ref"] - P["k_v_path"] * e
+        thr = P["thr_ff"] + P["k_beta"] * (P["beta_ref"] - abs(beta)) + P["k_v"] * (v_ref - v)
         return Controls(steer=s * self.steer_for_angle(delta), throttle=min(max(thr, 0.0), 1.0))
 
 

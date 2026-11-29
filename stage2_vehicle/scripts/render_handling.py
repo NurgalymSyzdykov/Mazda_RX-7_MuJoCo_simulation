@@ -29,7 +29,7 @@ def main() -> None:
     ap.add_argument("--height", type=int, default=1080)
     ap.add_argument("--body", choices=("auto", "mesh", "procedural"), default="auto",
                     help="auto = the converted body model if it is there, else the placeholder")
-    ap.add_argument("--seconds", type=float, default=36.0)
+    ap.add_argument("--seconds", type=float, default=42.0)
     args = ap.parse_args()
 
     centre = (0.0, RADIUS)
@@ -46,7 +46,7 @@ def main() -> None:
     car.reset(speed=10.0, gear=2)
     v_ref, limit, phase = 10.0, None, "building speed"
     recent: list[float] = []
-    still = int(FPS * 24.0)
+    still = int(FPS * 27.0)
     with viz.VideoWriter(out / "b_skidpad.mp4", args.width, args.height, fps=FPS) as vw:
         for k in range(int(FPS * args.seconds)):
             for _ in range(SUB):
@@ -56,14 +56,14 @@ def main() -> None:
                 car.step(Controls(steer=steer, throttle=thr, brake=brk, gear=2), dt)
                 rend.marks.update()
                 if limit is None:
-                    if tel["t"] > 3.0:
-                        v_ref += 0.35 * dt
-                    if drv.error(tel) > 1.0:                 # run wide: that was the limit
+                    if tel["t"] > 3.0:                       # quickly up to 0.8 g, then slowly, as in the test
+                        v_ref += (0.35 if v_ref**2 / RADIUS < 0.8 * G else 0.12) * dt
+                    if drv.error(tel) > 0.75:                # run wide: that was the limit
                         limit = float(np.mean(recent))
                         v_ref, phase = 0.96 * math.sqrt(limit * G * RADIUS), "held just under the limit"
             tel = car.telemetry()
             ay = tel["speed"] ** 2 / (RADIUS + drv.error(tel)) / G
-            recent = (recent + [ay])[-FPS:]
+            recent = (recent + [ay])[-2 * FPS:]                # two seconds, as the test averages
             c = viz.Canvas(rend.render(cam.update(tel, 1.0 / FPS)))
             viz.header(c, "Mazda RX-7 (FD3S): 200 ft skidpad",
                        "Second gear, speed raised slowly until the car can no longer hold the line")
