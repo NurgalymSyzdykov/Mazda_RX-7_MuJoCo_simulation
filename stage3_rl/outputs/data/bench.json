@@ -1,0 +1,21 @@
+{
+ "config": "a_circle",
+ "hardware": {
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "logical_cpus": 8,
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.9"
+ },
+ "env_steps_per_s": {
+  "1": 354.4,
+  "2": 641.5,
+  "4": 806.8,
+  "6": 1099.4,
+  "8": 1031.8
+ },
+ "sac_updates_per_s": {
+  "cuda": 102.0,
+  "cpu": 75.9
+ }
+}

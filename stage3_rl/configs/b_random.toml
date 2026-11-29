@@ -1,0 +1,18 @@
+# Task b: the task-a circle with the full randomization of the car, observation noise and an action
+# delay of one or two control steps.  Direction is drawn per episode.
+[env]
+task = "circle"
+radius = 15.0
+slip_deg = 30.0
+direction = 0
+randomization = "full"
+noise = true
+delay_steps = [1, 2]
+
+[train]
+total_steps = 600_000
+envs_per_seed = 2
+updates_per_step = 1
+batch_size = 256
+eval_every = 50_000
+eval_episodes = 12

@@ -1,0 +1,44 @@
+{
+ "config": {
+  "env": {
+   "kind": "stage2",
+   "radius": 15.0,
+   "slip_deg": 30.0
+  },
+  "train": {
+   "total_steps": 300000,
+   "envs_per_seed": 2,
+   "updates_per_step": 1,
+   "batch_size": 256,
+   "eval_every": 25000,
+   "eval_episodes": 12
+  },
+  "name": "a_circle"
+ },
+ "train": {
+  "total_steps": 300000,
+  "envs_per_seed": 2,
+  "updates_per_step": 1,
+  "batch_size": 256,
+  "buffer_size": 500000,
+  "learning_starts": 5000,
+  "learning_rate": 0.0003,
+  "gamma": 0.99,
+  "tau": 0.005,
+  "net_arch": [
+   256,
+   256
+  ],
+  "eval_every": 25000,
+  "eval_episodes": 12,
+  "checkpoint_every": 100000,
+  "device": "auto",
+  "min_free_mb": 1500.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "init_from": null
+}

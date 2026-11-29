@@ -4,14 +4,15 @@ version = "0.1.0"
 description = "RX-7 FD3S in MuJoCo: (1) 13B-REW engine, (2) full vehicle, (3) drift RL"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["rx7-engine", "rx7-vehicle"]
+dependencies = ["rx7-engine", "rx7-vehicle", "rx7-rl"]
 
 [tool.uv.workspace]
-members = ["stage1_engine", "stage2_vehicle"]
+members = ["stage1_engine", "stage2_vehicle", "stage3_rl"]
 
 [tool.uv.sources]
 rx7-engine = { workspace = true }
 rx7-vehicle = { workspace = true }
+rx7-rl = { workspace = true }
 
 [dependency-groups]
 dev = [
