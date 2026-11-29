@@ -48,8 +48,8 @@ class TurboSpec:
     boost_target_high: float = 0.627e5    # at ``taper_rpm[1]`` and above
     taper_rpm: tuple[float, float] = (5000.0, 6500.0)
     handover_rpm: float = 4500.0          # primary-only -> both turbos
-    handback_rpm: float = 3000.0          # both -> primary-only (falling speed)
-    precontrol_rpm: float = 3500.0        # secondary pre-spin starts (with load)
+    handback_rpm: float = 3300.0          # both -> primary-only (falling speed; forum figure, low confidence)
+    precontrol_rpm: float = 3000.0        # secondary pre-spin starts (with load)
     load_throttle: float = 0.25           # pre-control / hand-over need at least this much throttle
 
     # ---- rotor (estimates) -----------------------------------------------------
@@ -62,7 +62,8 @@ class TurboSpec:
     compressor_eff: float = 0.68          # same value stage 1 assumes for charge temperature
     turbine_eff: float = 0.62             # includes mechanical efficiency
     turbine_area: float = 4.3e-4          # effective flow area of one turbine [m^2]
-    precontrol_area: float = 0.55e-4      # bleed that pre-spins the secondary [m^2]
+    precontrol_area: float = 0.213e-4     # bleed that pre-spins the secondary [m^2] (calibrated)
+    precontrol_area_prior: float = 0.55e-4   # what I assumed before calibrating: no visible dip
     recirc_flow: float = 0.030            # air the idle secondary churns round at reference speed [kg/s]
     exhaust_temp_factor: float = 0.93     # turbine inlet temperature / chamber exhaust temperature
     exhaust_loss: float = 0.30e5          # pressure drop after the turbines at ``exhaust_loss_flow`` [Pa]
@@ -87,7 +88,8 @@ class TurboSpec:
 
 
 TURBO_PROVENANCE = {
-    "published": ("boost_target", "boost_target_high", "taper_rpm", "handover_rpm"),
+    "published": ("boost_target", "boost_target_high", "taper_rpm", "handover_rpm", "precontrol_rpm"),
+    "literature": ("handback_rpm",),
     "calibrated": ("turbine_area", "precontrol_area"),
 }
 

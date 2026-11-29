@@ -42,10 +42,18 @@ class EngineSpec:
     # clutch (cover + pressure plate turn with the engine; the disc turns with the gearbox)
     clutch_disc_od: float = 0.236         # published
     clutch_disc_id: float = 0.160         # published
-    clutch_cover_mass: float = 5.2        # estimate: cover + diaphragm spring + pressure plate
-    pressure_plate_mass: float = 2.8      # estimate: the cast ring, part of the above
-    clutch_disc_mass: float = 1.2         # estimate
+    # published: flywheel 8.47 kg; flywheel + cover + disc 15.21 kg, so cover + disc = 6.74 kg.
+    # The split of the 6.74 kg between the parts is an estimate.
+    clutch_cover_mass: float = 5.50       # cover + diaphragm spring + pressure plate
+    pressure_plate_mass: float = 3.0      # the cast ring, part of the above
+    clutch_disc_mass: float = 1.24
     gearbox_input_inertia: float = 0.0015  # estimate: input shaft + the gears it always drives
+    # Stage 1's map keeps gaining power above the published peak (190 kW at 6500 rpm): it reaches
+    # 216 kW at 8000 rpm.  With the cap on, torque above ``rated_rpm`` is limited to
+    # rated_power / speed, i.e. power stays flat at the published peak.  Off = raw stage-1 map.
+    rated_power_cap: bool = True
+    rated_power: float = 190.0e3          # published (255 PS)
+    rated_rpm: float = 6500.0             # published
 
 
 def clutch_inertias(spec: EngineSpec) -> tuple[float, float]:
@@ -151,7 +159,8 @@ N_ENGINE_STATE = tb.N_TURBO_STATE + 4
 
 # engine parameter vector = turbo parameters followed by these
 N_TURBO_PRM = 18
-P_IDLE, P_CUT, P_HYST, P_IDLE_GAIN, P_IDLE_MAX, P_FILL, P_CUT_T, P_PULSE = (N_TURBO_PRM + i for i in range(8))
+(P_IDLE, P_CUT, P_HYST, P_IDLE_GAIN, P_IDLE_MAX, P_FILL, P_CUT_T, P_PULSE, P_CAP_POWER,
+ P_CAP_RPM) = (N_TURBO_PRM + i for i in range(10))
 
 
 def pack_params(engine: EngineSpec, turbo: tb.TurboSpec, stage1: Stage1Spec | None = None,
@@ -160,7 +169,8 @@ def pack_params(engine: EngineSpec, turbo: tb.TurboSpec, stage1: Stage1Spec | No
     # manifold filling time = volume / swept flow; stored as (seconds * rev/s)
     fill = engine.manifold_volume / (stage1.displacement * stage1.n_rotors * 0.85)
     extra = [engine.idle_rpm, engine.rev_limit_rpm, engine.rev_limit_hysteresis, engine.idle_gain,
-             engine.idle_max_throttle, fill, engine.cut_exhaust_temp, 1.0 if pulsation else 0.0]
+             engine.idle_max_throttle, fill, engine.cut_exhaust_temp, 1.0 if pulsation else 0.0,
+             engine.rated_power if engine.rated_power_cap else 0.0, engine.rated_rpm]
     return np.concatenate([turbo.pack(), extra])
 
 
@@ -193,6 +203,8 @@ def engine_step(st, prm, ax_rpm, ax_thr, ax_boost, t_torque, t_air, t_fuel, t_te
         torque = interp3(ax_rpm, ax_thr, ax_boost, t_torque, r, thr, boost)
         fuel = interp3(ax_rpm, ax_thr, ax_boost, t_fuel, r, thr, boost)
         t_exh = interp3(ax_rpm, ax_thr, ax_boost, t_texh, r, thr, boost)
+    if prm[P_CAP_POWER] > 0.0 and r > prm[P_CAP_RPM]:   # no more than the published peak power
+        torque = min(torque, prm[P_CAP_POWER] / (r / RPM))
     if r < ax_rpm[0]:                                 # below the map: firing fades out (stall)
         scale = r / ax_rpm[0]
         torque *= scale
