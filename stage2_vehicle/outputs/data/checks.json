@@ -1,0 +1,1132 @@
+{
+ "meta": {
+  "mujoco_version": "4.0.1",
+  "timestep_s": 0.001,
+  "variant": "1993 US-spec RX-7 R1 (FD3S), 5-speed manual"
+ },
+ "static": {
+  "total_mass_kg": 1363.0,
+  "curb_mass_kg": 1288.0,
+  "front_weight_pct": 48.977904,
+  "left_weight_pct": 51.366574,
+  "corner_loads_n": [
+   3364.42344,
+   3184.435109,
+   3503.825258,
+   3318.363164
+  ],
+  "cg_height_m": 0.456639,
+  "cg_height_curb_m": 0.459937,
+  "ride_height_error_mm": -0.044141,
+  "front_weight_pct_curb": 50.0,
+  "driver_mass_kg": 75.0,
+  "unsprung_per_corner_kg": 45.0,
+  "inertia_roll_pitch_yaw_curb": [
+   370.0,
+   1708.181604,
+   1836.754412
+  ],
+  "chassis_body_mass_kg": 1104.0,
+  "static_camber_deg": [
+   0.076828,
+   0.078497,
+   -1.220572,
+   -1.220239
+  ],
+  "static_toe_deg": [
+   0.06719,
+   0.058087,
+   0.084273,
+   0.084206
+  ],
+  "ride_frequency_hz": [
+   1.256351,
+   1.296394,
+   1.227246,
+   1.266114
+  ],
+  "wheel_rate_n_per_mm": [
+   18.56,
+   18.56,
+   18.56,
+   18.56
+  ],
+  "damper_at_wheel_ns_per_m": [
+   1645.830417,
+   1594.994762,
+   1684.863184,
+   1633.139675
+  ],
+  "motion_ratios_spring_over_wheel": [
+   0.627738,
+   0.736675
+  ],
+  "roll_stiffness_front_nm_per_deg": 780.364552,
+  "roll_stiffness_rear_nm_per_deg": 498.612069,
+  "roll_stiffness_front_share": 0.610148,
+  "arb_front_nm_per_deg": 435.116644,
+  "arb_rear_nm_per_deg": 153.364161
+ },
+ "engine_inertia": {
+  "shaft_flywheel_counterweights": 0.10695,
+  "rotors_reflected": 0.006453,
+  "stage1_total": 0.113402,
+  "clutch_cover": 0.055636,
+  "engine_side": 0.169039,
+  "gearbox_input": 0.009632,
+  "clutch_cover_plus_disc_kg": 6.74,
+  "note": "stage 1's effective_inertia (eccentric shaft, counterweights, flywheel and the rotors reflected to the shaft, from the stage-1 geometry and masses) plus the clutch cover and pressure plate"
+ },
+ "suspension": {
+  "front": {
+   "camber_gain_deg_per_25mm": -0.711254,
+   "bump_steer_deg_per_25mm": 1.2e-05,
+   "roll_centre_height_mm": 48.953879,
+   "roll_centre_height_mm_at_25mm_bump": 22.672163,
+   "roll_centre_height_mm_at_25mm_droop": 79.665633,
+   "camber_deg_at_50mm_bump": -1.617538,
+   "camber_deg_at_50mm_droop": 1.251776,
+   "toe_deg_at_50mm_bump": 0.032618,
+   "toe_deg_at_50mm_droop": 0.017991,
+   "half_track_change_mm_at_50mm_bump": -8.152782,
+   "kingpin_inclination_deg": 13.916667,
+   "caster_deg": 6.083333,
+   "scrub_radius_mm": 9.776395,
+   "mechanical_trail_mm": 17.300692,
+   "hard_points_m": {
+    "wheel_centre": [
+     1.2125,
+     0.73,
+     0.3023
+    ],
+    "lower_front": [
+     1.3625,
+     0.32,
+     0.1573
+    ],
+    "lower_rear": [
+     1.0625,
+     0.32,
+     0.1573
+    ],
+    "lower_ball": [
+     1.2125,
+     0.68,
+     0.1623
+    ],
+    "upper_front": [
+     1.2895,
+     0.3682,
+     0.4303
+    ],
+    "upper_rear": [
+     1.0695,
+     0.3682,
+     0.4303
+    ],
+    "upper_ball": [
+     1.1795,
+     0.6032,
+     0.4723
+    ],
+    "tie_inner": [
+     1.0636,
+     0.3259,
+     0.191
+    ],
+    "tie_outer": [
+     1.0636,
+     0.6516,
+     0.2023
+    ]
+   }
+  },
+  "rear": {
+   "camber_gain_deg_per_25mm": -0.794551,
+   "bump_steer_deg_per_25mm": 0.054748,
+   "roll_centre_height_mm": 109.107323,
+   "roll_centre_height_mm_at_25mm_bump": 84.314922,
+   "roll_centre_height_mm_at_25mm_droop": 138.826379,
+   "camber_deg_at_50mm_bump": -3.091741,
+   "camber_deg_at_50mm_droop": 0.108851,
+   "toe_deg_at_50mm_bump": 0.213395,
+   "toe_deg_at_50mm_droop": -0.012815,
+   "half_track_change_mm_at_50mm_bump": -4.907541,
+   "kingpin_inclination_deg": 9.162347,
+   "caster_deg": -0.0,
+   "scrub_radius_mm": 23.817172,
+   "mechanical_trail_mm": 0.0,
+   "hard_points_m": {
+    "wheel_centre": [
+     -1.2125,
+     0.73,
+     0.3023
+    ],
+    "lower_front": [
+     -1.0625,
+     0.32,
+     0.1843
+    ],
+    "lower_rear": [
+     -1.3625,
+     0.32,
+     0.1843
+    ],
+    "lower_ball": [
+     -1.2125,
+     0.68,
+     0.1623
+    ],
+    "upper_front": [
+     -1.1025,
+     0.395,
+     0.4443
+    ],
+    "upper_rear": [
+     -1.3225,
+     0.395,
+     0.4443
+    ],
+    "upper_ball": [
+     -1.2125,
+     0.63,
+     0.4723
+    ],
+    "tie_inner": [
+     -1.3625,
+     0.329,
+     0.2175
+    ],
+    "tie_outer": [
+     -1.3625,
+     0.67,
+     0.2023
+    ]
+   }
+  },
+  "steering": {
+   "lock_inner_deg": 36.002948,
+   "lock_outer_deg": 32.004178,
+   "on_centre_ratio": 16.609175,
+   "overall_ratio_published": 15.0,
+   "mean_ratio_lock_to_lock": 15.351332,
+   "turning_circle_kerb_to_kerb_m": 10.541889
+  },
+  "mujoco_vs_solver": {
+   "travel_mm": [
+    54.601125,
+    54.537171,
+    58.737181,
+    58.670754
+   ],
+   "worst_camber_difference_deg": 0.007192,
+   "worst_toe_difference_deg": 0.018055
+  }
+ },
+ "turbo": {
+  "step": {
+   "2500": {
+    "target_bar": 0.69,
+    "t50_s": 0.393,
+    "t90_s": 0.787,
+    "final_bar": 0.69,
+    "boost_at_0p5s_bar": 0.425047,
+    "torque_at_0p1s_nm": 116.756006,
+    "torque_final_nm": 249.962641,
+    "t90_torque_s": 0.668
+   },
+   "5000": {
+    "target_bar": 0.69,
+    "t50_s": 0.252,
+    "t90_s": 0.472,
+    "final_bar": 0.69,
+    "boost_at_0p5s_bar": 0.655489,
+    "torque_at_0p1s_nm": 183.456517,
+    "torque_final_nm": 293.981823,
+    "t90_torque_s": 0.409
+   }
+  },
+  "steady": {
+   "full_boost_from_rpm": 2500.0,
+   "boost_bar_at": {
+    "1000": 0.029316,
+    "1250": 0.056574,
+    "1500": 0.097598,
+    "1750": 0.171515,
+    "2000": 0.299372,
+    "2250": 0.617454,
+    "2500": 0.69,
+    "2750": 0.69,
+    "3000": 0.69,
+    "3250": 0.69,
+    "3500": 0.69,
+    "3750": 0.69,
+    "4000": 0.69,
+    "4250": 0.69,
+    "4500": 0.69,
+    "4750": 0.69,
+    "5000": 0.69,
+    "5250": 0.6795,
+    "5500": 0.669,
+    "5750": 0.6585,
+    "6000": 0.648,
+    "6250": 0.6375,
+    "6500": 0.627,
+    "6750": 0.627,
+    "7000": 0.627,
+    "7250": 0.627,
+    "7500": 0.627,
+    "7750": 0.627,
+    "8000": 0.627
+   }
+  },
+  "pull": {
+   "2": {
+    "boost_at_3000_psi": 10.007781,
+    "dip_psi": 7.500801,
+    "dip_rpm": 4501.324238,
+    "recovery_s": 0.26,
+    "torque_drop_nm": 16.020419,
+    "boost_at_6500_bar": 0.62936,
+    "boost_at_7500_psi": 9.093863,
+    "time_2000_to_7500_s": 5.24896
+   },
+   "3": {
+    "boost_at_3000_psi": 10.0076,
+    "dip_psi": 7.978543,
+    "dip_rpm": 4501.812561,
+    "recovery_s": 0.24,
+    "torque_drop_nm": 12.880451,
+    "boost_at_6500_bar": 0.628051,
+    "boost_at_7500_psi": 9.093863,
+    "time_2000_to_7500_s": 11.200614
+   },
+   "4": {
+    "boost_at_3000_psi": 10.0076,
+    "dip_psi": 8.160032,
+    "dip_rpm": 4501.375834,
+    "recovery_s": 0.23,
+    "torque_drop_nm": 11.784494,
+    "boost_at_6500_bar": 0.627421,
+    "boost_at_7500_psi": 9.093863,
+    "time_2000_to_7500_s": 25.212371
+   }
+  },
+  "pull_uncalibrated": {
+   "2": {
+    "dip_psi": 9.917628
+   },
+   "3": {
+    "dip_psi": 9.905982
+   },
+   "4": {
+    "dip_psi": 9.893826
+   }
+  }
+ },
+ "engine_curve": {
+  "capped": {
+   "peak_torque_nm": 293.981823,
+   "peak_torque_rpm": 5000.0,
+   "peak_power_kw": 190.0,
+   "peak_power_rpm": 6500.0,
+   "torque_at_5000": 293.981823,
+   "power_at_6500_kw": 189.962898,
+   "power_at_8000_kw": 190.0
+  },
+  "raw_map": {
+   "peak_torque_nm": 293.981823,
+   "peak_torque_rpm": 5000.0,
+   "peak_power_kw": 216.030574,
+   "peak_power_rpm": 8000.0,
+   "torque_at_5000": 293.981823,
+   "power_at_6500_kw": 189.962898,
+   "power_at_8000_kw": 216.030574
+  }
+ },
+ "wheel_torque": {
+  "1": {
+   "peak_wheel_torque_nm": 3087.850615,
+   "at_kmh": 45.079194,
+   "at_rpm": 5876.549343,
+   "speed_at_7800_kmh": 61.044905
+  },
+  "2": {
+   "peak_wheel_torque_nm": 2077.698303,
+   "at_kmh": 69.539809,
+   "at_rpm": 5088.470534,
+   "speed_at_7800_kmh": 107.515056
+  },
+  "3": {
+   "peak_wheel_torque_nm": 1493.43219,
+   "at_kmh": 100.898717,
+   "at_rpm": 5038.042963,
+   "speed_at_7800_kmh": 157.128671
+  },
+  "4": {
+   "peak_wheel_torque_nm": 1110.609414,
+   "at_kmh": 140.73601,
+   "at_rpm": 5015.906729,
+   "speed_at_7800_kmh": 219.861828
+  },
+  "5": {
+   "peak_wheel_torque_nm": 794.957227,
+   "at_kmh": 196.486292,
+   "at_rpm": 5004.746399,
+   "speed_at_7800_kmh": null
+  },
+  "chassis_dyno_4th": {
+   "peak_wheel_power_kw": 176.549244,
+   "peak_wheel_power_hp": 236.756396,
+   "at_rpm": 7900.237085,
+   "peak_wheel_torque_at_engine_nm": 270.880161,
+   "driveline_loss_pct_at_peak": 7.105972
+  }
+ },
+ "road_tests": {
+  "calibrated": {
+   "0-60 km/h": 2.61,
+   "0-60 mph": 5.21,
+   "0-100 km/h": 5.46,
+   "0-160 km/h": 12.32,
+   "0-100 mph": 12.46,
+   "quarter_mile_s": 13.75,
+   "quarter_mile_kmh": 169.104244,
+   "0-200 km/h": 19.63,
+   "rollout_s": 0.37,
+   "0-60 mph (1 ft rollout)": 4.84,
+   "0-100 mph (1 ft rollout)": 12.09,
+   "quarter_mile_s (1 ft rollout)": 13.38,
+   "brake_60_m": 36.279299,
+   "brake_60_mean_g": 1.011072,
+   "brake_60_peak_g": 1.296981,
+   "brake_65_m": 41.762178,
+   "brake_65_mean_g": 1.030762,
+   "brake_70_m": 48.51365,
+   "brake_70_mean_g": 1.02891,
+   "brake_80_m": 62.881314,
+   "brake_80_mean_g": 1.036768,
+   "skidpad_200ft_g": 0.949054,
+   "skidpad_200ft_kmh": 60.633952,
+   "understeer_gradient_deg_per_g": 0.894832,
+   "understeer_gradient_handwheel_deg_per_g": 35.09251,
+   "roll_gradient_deg_per_g": 5.148049,
+   "skidpad_300ft_g": 0.958807,
+   "skidpad_300ft_kmh": 74.641718,
+   "step_steer": {
+    "speed_kmh": 100.0,
+    "road_wheel_deg": 1.70635,
+    "handwheel_deg": 28.339014,
+    "yaw_rate_ss_deg_s": 8.577273,
+    "lateral_g_ss": 0.422524,
+    "yaw_rate_rise_time_s": 0.17,
+    "lateral_accel_rise_time_s": 0.17,
+    "yaw_rate_overshoot_pct": 10.796591,
+    "yaw_gain_per_s": 5.026678,
+    "beta_ss_deg": -0.856548,
+    "roll_ss_deg": 2.142526,
+    "understeer_gradient_deg_per_g": 2.266272
+   },
+   "top_speed_kmh": 262.566433,
+   "top_speed_rpm": 6677.11963,
+   "top_speed_gear": 5,
+   "top_speed_front_load_n": 6280.23488,
+   "top_speed_rear_load_n": 6799.215449
+  },
+  "uncalibrated": {
+   "0-60 km/h": 3.16,
+   "0-60 mph": 5.53,
+   "0-100 km/h": 5.77,
+   "0-160 km/h": 12.32,
+   "0-100 mph": 12.46,
+   "quarter_mile_s": 13.95,
+   "quarter_mile_kmh": 170.315635,
+   "0-200 km/h": 19.43,
+   "rollout_s": 0.37,
+   "0-60 mph (1 ft rollout)": 5.16,
+   "0-100 mph (1 ft rollout)": 12.09,
+   "quarter_mile_s (1 ft rollout)": 13.58,
+   "brake_60_m": 38.608229,
+   "brake_60_mean_g": 0.950082,
+   "brake_60_peak_g": 1.118805,
+   "brake_65_m": 45.006239,
+   "brake_65_mean_g": 0.956464,
+   "brake_70_m": 51.860203,
+   "brake_70_mean_g": 0.962514,
+   "brake_80_m": 66.697876,
+   "brake_80_mean_g": 0.977442,
+   "skidpad_200ft_g": 0.874583,
+   "skidpad_200ft_kmh": 58.206418,
+   "understeer_gradient_deg_per_g": 0.933427,
+   "understeer_gradient_handwheel_deg_per_g": 34.83677,
+   "roll_gradient_deg_per_g": 5.148292,
+   "skidpad_300ft_g": 0.876644,
+   "skidpad_300ft_kmh": 71.371942,
+   "step_steer": {
+    "speed_kmh": 100.0,
+    "road_wheel_deg": 1.70635,
+    "handwheel_deg": 28.339014,
+    "yaw_rate_ss_deg_s": 8.615434,
+    "lateral_g_ss": 0.424401,
+    "yaw_rate_rise_time_s": 0.17,
+    "lateral_accel_rise_time_s": 0.17,
+    "yaw_rate_overshoot_pct": 10.678665,
+    "yaw_gain_per_s": 5.049042,
+    "beta_ss_deg": -0.872496,
+    "roll_ss_deg": 2.152142,
+    "understeer_gradient_deg_per_g": 2.248399
+   },
+   "top_speed_kmh": 265.012943,
+   "top_speed_rpm": 6741.147554,
+   "top_speed_gear": 5,
+   "top_speed_front_load_n": 6275.054534,
+   "top_speed_rear_load_n": 6798.855727
+  }
+ },
+ "top_speed_budget": {
+  "at_simulated_top_speed": {
+   "speed_kmh": 262.566433,
+   "rpm": 6596.584509,
+   "engine_kw": 190.0,
+   "gear_mesh_loss_kw": 14.915,
+   "driveline_drag_kw": 3.368163,
+   "at_wheels_kw": 171.716837,
+   "aero_kw": 131.865422,
+   "rolling_kw": 37.491881,
+   "rolling_coefficient": 0.039315,
+   "surplus_kw": 2.359534,
+   "lift_n": 291.610083
+  },
+  "at_published_top_speed": {
+   "speed_kmh": 255.885696,
+   "rpm": 6428.741089,
+   "engine_kw": 188.538151,
+   "gear_mesh_loss_kw": 14.800245,
+   "driveline_drag_kw": 3.227998,
+   "at_wheels_kw": 170.509908,
+   "aero_kw": 122.053811,
+   "rolling_kw": 35.187323,
+   "rolling_coefficient": 0.03782,
+   "surplus_kw": 13.268774,
+   "lift_n": 276.959423
+  }
+ },
+ "drift": {
+  "counter_clockwise": {
+   "held": true,
+   "ended": "completed",
+   "duration_s": 30.0,
+   "radius_m": 15.0,
+   "mean_slip_angle_deg": 29.588931,
+   "slip_angle_std_deg": 1.646854,
+   "min_slip_angle_deg": 23.766737,
+   "mean_abs_line_error_m": 0.17119,
+   "max_abs_line_error_m": 0.931659,
+   "mean_speed_kmh": 40.731036,
+   "mean_rpm": 3419.083603,
+   "mean_throttle": 0.192967,
+   "laps": 3.63541
+  },
+  "clockwise": {
+   "held": true,
+   "ended": "completed",
+   "duration_s": 30.0,
+   "radius_m": 15.0,
+   "mean_slip_angle_deg": 30.09442,
+   "slip_angle_std_deg": 1.784729,
+   "min_slip_angle_deg": 23.715754,
+   "mean_abs_line_error_m": 0.17217,
+   "max_abs_line_error_m": 1.143507,
+   "mean_speed_kmh": 40.475894,
+   "mean_rpm": 3403.774755,
+   "mean_throttle": 0.192697,
+   "laps": 3.607063
+  },
+  "grip_0.85": {
+   "held": false,
+   "ended": "spun",
+   "duration_s": 2.48,
+   "mean_slip_angle_deg": null,
+   "mean_abs_line_error_m": null
+  },
+  "grip_0.90": {
+   "held": true,
+   "ended": "completed",
+   "duration_s": 30.0,
+   "mean_slip_angle_deg": 35.373387,
+   "mean_abs_line_error_m": 0.172597
+  },
+  "grip_0.95": {
+   "held": true,
+   "ended": "completed",
+   "duration_s": 30.0,
+   "mean_slip_angle_deg": 32.390419,
+   "mean_abs_line_error_m": 0.176095
+  },
+  "grip_1.05": {
+   "held": true,
+   "ended": "completed",
+   "duration_s": 30.0,
+   "mean_slip_angle_deg": 26.61429,
+   "mean_abs_line_error_m": 0.172629
+  },
+  "grip_1.10": {
+   "held": true,
+   "ended": "completed",
+   "duration_s": 30.0,
+   "mean_slip_angle_deg": 23.388479,
+   "mean_abs_line_error_m": 0.183489
+  },
+  "grip_1.15": {
+   "held": false,
+   "ended": "left the circle",
+   "duration_s": 3.6,
+   "mean_slip_angle_deg": null,
+   "mean_abs_line_error_m": null
+  }
+ },
+ "speed": {
+  "timestep_s": 0.001,
+  "microseconds_per_step": 55.274726,
+  "realtime_factor": 18.091451,
+  "steps_timed": 20000,
+  "nv": 28,
+  "mujoco_version": "4.0.1",
+  "realtime_factor_with_100hz_python_driver": 16.171255
+ },
+ "env": {
+  "env_checker": "passed",
+  "random_steps": 2000,
+  "episodes_finished": 61,
+  "mean_reward_per_step": -0.142513,
+  "observation_min": -1.153621,
+  "observation_max": 1.720568,
+  "finite": true,
+  "realtime_factor": 15.967819,
+  "observations": 18,
+  "actions": 3
+ },
+ "timestep": {
+  "0-100 km/h": {
+   "dt_1ms": 5.46,
+   "dt_0p5ms": 5.46,
+   "change_pct": -0.0
+  },
+  "quarter_mile_s": {
+   "dt_1ms": 13.75,
+   "dt_0p5ms": 13.76,
+   "change_pct": 0.072727
+  },
+  "quarter_mile_kmh": {
+   "dt_1ms": 169.104244,
+   "dt_0p5ms": 169.160885,
+   "change_pct": 0.033495
+  },
+  "brake_60_m": {
+   "dt_1ms": 36.279299,
+   "dt_0p5ms": 36.335371,
+   "change_pct": 0.154558
+  },
+  "skidpad_200ft_g": {
+   "dt_1ms": 0.949054,
+   "dt_0p5ms": 0.949021,
+   "change_pct": -0.003481
+  }
+ },
+ "sensitivity": [
+  {
+   "change": "baseline",
+   "top_speed_kmh": 262.566433,
+   "top_speed_rpm": 6677.11963,
+   "0-100 km/h": 5.46,
+   "quarter_mile_s": 13.75,
+   "quarter_mile_kmh": 169.104244
+  },
+  {
+   "change": "raw stage-1 map (no cap at the published power peak)",
+   "top_speed_kmh": 265.015545,
+   "top_speed_rpm": 6740.869261,
+   "0-100 km/h": 5.41,
+   "quarter_mile_s": 13.67,
+   "quarter_mile_kmh": 170.839965
+  },
+  {
+   "change": "final-drive efficiency 0.95 -> 0.92 (total gear loss 8 % -> 11 %)",
+   "top_speed_kmh": 259.63412,
+   "top_speed_rpm": 6600.872365,
+   "0-100 km/h": 5.56,
+   "quarter_mile_s": 13.87,
+   "quarter_mile_kmh": 167.392278
+  },
+  {
+   "change": "frontal area 1.79 -> 1.88 m2 (+5 %)",
+   "top_speed_kmh": 259.142244,
+   "top_speed_rpm": 6591.470079,
+   "0-100 km/h": 5.46,
+   "quarter_mile_s": 13.76,
+   "quarter_mile_kmh": 168.737196
+  },
+  {
+   "change": "Cd 0.31 -> 0.33",
+   "top_speed_kmh": 258.174968,
+   "top_speed_rpm": 6567.277822,
+   "0-100 km/h": 5.46,
+   "quarter_mile_s": 13.77,
+   "quarter_mile_kmh": 168.673461
+  },
+  {
+   "change": "rolling resistance: Wong's fit (what the prototype used; 0.016 at 256 km/h)",
+   "top_speed_kmh": 275.307951,
+   "top_speed_rpm": 7003.008247,
+   "0-100 km/h": 5.48,
+   "quarter_mile_s": 13.75,
+   "quarter_mile_kmh": 169.807419
+  },
+  {
+   "change": "rolling resistance: Stuttgart formula as quoted by Gillespie (0.063 at 256 km/h)",
+   "top_speed_kmh": 248.902015,
+   "top_speed_rpm": 6327.739439,
+   "0-100 km/h": 5.47,
+   "quarter_mile_s": 13.8,
+   "quarter_mile_kmh": 167.728752
+  },
+  {
+   "change": "upshift at 7000 instead of 7800 rpm",
+   "top_speed_kmh": 262.543771,
+   "top_speed_rpm": 6676.546835,
+   "0-100 km/h": 5.84,
+   "quarter_mile_s": 13.98,
+   "quarter_mile_kmh": 166.786552
+  },
+  {
+   "change": "gear change 0.25 -> 0.40 s in neutral",
+   "top_speed_kmh": 262.561869,
+   "top_speed_rpm": 6677.006338,
+   "0-100 km/h": 5.58,
+   "quarter_mile_s": 13.92,
+   "quarter_mile_kmh": 166.776281
+  },
+  {
+   "change": "test weight +50 kg",
+   "top_speed_kmh": 261.843198,
+   "top_speed_rpm": 6659.716187,
+   "0-100 km/h": 5.56,
+   "quarter_mile_s": 13.87,
+   "quarter_mile_kmh": 167.518417
+  },
+  {
+   "change": "what if: engine torque 10 % lower everywhere (not applied)",
+   "top_speed_kmh": 252.182899,
+   "top_speed_rpm": 6407.310304,
+   "0-100 km/h": 5.76,
+   "quarter_mile_s": 14.03,
+   "quarter_mile_kmh": 165.228921
+  },
+  {
+   "change": "what if: power falls from 190 kW at 6500 rpm to 150 kW at 8000 rpm, upshift at 7400 (not applied)",
+   "top_speed_kmh": 259.203182,
+   "top_speed_rpm": 6589.559049,
+   "0-100 km/h": 5.68,
+   "quarter_mile_s": 14.05,
+   "quarter_mile_kmh": 163.819875
+  }
+ ],
+ "published": [
+  {
+   "key": "curb_mass_kg",
+   "value": 1288.202331,
+   "unit": "kg",
+   "source": "Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": "as weighed, 2840 lb; Mazda quotes 2800 lb for the base car"
+  },
+  {
+   "key": "front_weight_pct_curb",
+   "value": 50.0,
+   "unit": "%",
+   "source": "Mazda; Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": "Road & Track measured 48/52 with the driver aboard"
+  },
+  {
+   "key": "front_weight_pct",
+   "value": 48.0,
+   "unit": "%",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": "with driver"
+  },
+  {
+   "key": "peak_torque_nm",
+   "value": 294.0,
+   "unit": "Nm",
+   "source": "Mazda (294 Nm at 5000 rpm)",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "peak_power_kw",
+   "value": 190.0,
+   "unit": "kW",
+   "source": "Mazda (255 PS at 6500 rpm)",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "wheel_power_kw",
+   "value": 163.3083,
+   "unit": "kW",
+   "source": "owners' chassis-dyno runs of stock cars",
+   "car": "R1",
+   "confidence": "low",
+   "note": "219-230 hp at the wheels; lower end"
+  },
+  {
+   "key": "wheel_power_kw",
+   "value": 171.511,
+   "unit": "kW",
+   "source": "owners' chassis-dyno runs of stock cars",
+   "car": "R1",
+   "confidence": "low",
+   "note": "219-230 hp at the wheels; upper end"
+  },
+  {
+   "key": "0-60 mph (1 ft rollout)",
+   "value": 5.3,
+   "unit": "s",
+   "source": "Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "0-60 mph (1 ft rollout)",
+   "value": 5.3,
+   "unit": "s",
+   "source": "Motor Trend, July/August 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "0-60 mph",
+   "value": 5.5,
+   "unit": "s",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "0-60 mph",
+   "value": 5.3,
+   "unit": "s",
+   "source": "AutoWeek, 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": "rollout convention not known"
+  },
+  {
+   "key": "0-100 km/h",
+   "value": 5.6,
+   "unit": "s",
+   "source": "AutoWeek, 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "0-100 km/h",
+   "value": 5.3,
+   "unit": "s",
+   "source": "Mazda UK brochure, 1993 (claim for the 239 PS UK car, 0-62 mph)",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "0-100 km/h",
+   "value": 5.3,
+   "unit": "s",
+   "source": "task brief (source not given)",
+   "car": "R1",
+   "confidence": "low",
+   "note": "given as 5.2-5.4 s"
+  },
+  {
+   "key": "0-100 mph",
+   "value": 14.6,
+   "unit": "s",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_s (1 ft rollout)",
+   "value": 14.0,
+   "unit": "s",
+   "source": "Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_s (1 ft rollout)",
+   "value": 13.9,
+   "unit": "s",
+   "source": "Motor Trend, July/August 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_s",
+   "value": 14.0,
+   "unit": "s",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_s",
+   "value": 14.1,
+   "unit": "s",
+   "source": "AutoWeek, 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_s",
+   "value": 13.4,
+   "unit": "s",
+   "source": "task brief (source not given)",
+   "car": "R1",
+   "confidence": "low",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_kmh",
+   "value": 160.9344,
+   "unit": "km/h",
+   "source": "Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_kmh",
+   "value": 160.451597,
+   "unit": "km/h",
+   "source": "Motor Trend, July/August 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_kmh",
+   "value": 158.520384,
+   "unit": "km/h",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "quarter_mile_kmh",
+   "value": 161.0,
+   "unit": "km/h",
+   "source": "task brief (source not given)",
+   "car": "R1",
+   "confidence": "low",
+   "note": ""
+  },
+  {
+   "key": "top_speed_kmh",
+   "value": 255.885696,
+   "unit": "km/h",
+   "source": "Motor Trend, July/August 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": "measured"
+  },
+  {
+   "key": "top_speed_kmh",
+   "value": 252.667008,
+   "unit": "km/h",
+   "source": "Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": "drag limited"
+  },
+  {
+   "key": "top_speed_kmh",
+   "value": 254.276352,
+   "unit": "km/h",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": "estimated, at 6475 rpm in 5th"
+  },
+  {
+   "key": "brake_60_m",
+   "value": 33.528,
+   "unit": "m",
+   "source": "Motor Trend, July/August 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "brake_60_m",
+   "value": 37.4904,
+   "unit": "m",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "brake_60_m",
+   "value": 34.0,
+   "unit": "m",
+   "source": "task brief (source not given)",
+   "car": "R1",
+   "confidence": "low",
+   "note": ""
+  },
+  {
+   "key": "brake_65_m",
+   "value": 38.7096,
+   "unit": "m",
+   "source": "AutoWeek, 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "brake_70_m",
+   "value": 47.5488,
+   "unit": "m",
+   "source": "Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "brake_80_m",
+   "value": 67.6656,
+   "unit": "m",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "skidpad_200ft_g",
+   "value": 0.95,
+   "unit": "g",
+   "source": "Road & Track, April 1992",
+   "car": "R1",
+   "confidence": "high",
+   "note": "the figure the tyre grip factor is calibrated to"
+  },
+  {
+   "key": "skidpad_200ft_g",
+   "value": 0.94,
+   "unit": "g",
+   "source": "Road & Track, April 1992",
+   "car": "Touring",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "skidpad_300ft_g",
+   "value": 0.99,
+   "unit": "g",
+   "source": "Car and Driver, September 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "skidpad_g_unknown_pad",
+   "value": 0.97,
+   "unit": "g",
+   "source": "Motor Trend, July/August 1993",
+   "car": "R1",
+   "confidence": "high",
+   "note": "pad diameter not stated"
+  },
+  {
+   "key": "turning_circle_m",
+   "value": 10.8,
+   "unit": "m",
+   "source": "Mazda 1993 RX-7 Service Highlights",
+   "car": "R1",
+   "confidence": "high",
+   "note": "US cars"
+  },
+  {
+   "key": "lock_inner_deg",
+   "value": 36.0,
+   "unit": "deg",
+   "source": "Mazda 1993 RX-7 Service Highlights",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "lock_outer_deg",
+   "value": 32.0,
+   "unit": "deg",
+   "source": "Mazda 1993 RX-7 Service Highlights",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "key": "handover_rpm",
+   "value": 4500.0,
+   "unit": "rpm",
+   "source": "Mazda 1993 RX-7 Service Highlights",
+   "car": "R1",
+   "confidence": "high",
+   "note": "at full load"
+  },
+  {
+   "key": "boost_3000_psi",
+   "value": 10.0,
+   "unit": "psi",
+   "source": "owners' boost logs, 3rd-gear pull",
+   "car": "R1",
+   "confidence": "low",
+   "note": ""
+  },
+  {
+   "key": "boost_dip_psi",
+   "value": 8.0,
+   "unit": "psi",
+   "source": "owners' boost logs, 3rd-gear pull",
+   "car": "R1",
+   "confidence": "low",
+   "note": "the figure the pre-spin bleed is calibrated to"
+  },
+  {
+   "key": "boost_6500_bar",
+   "value": 0.627,
+   "unit": "bar",
+   "source": "SAE paper on the 13B-REW (boost at the power peak)",
+   "car": "R1",
+   "confidence": "high",
+   "note": ""
+  }
+ ]
+}

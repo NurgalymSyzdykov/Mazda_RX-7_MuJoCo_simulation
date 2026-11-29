@@ -15,3 +15,6 @@ stage1_engine/outputs/data/cache/
 # Tool caches
 .pytest_cache/
 .ruff_cache/
+
+# Stage-2 videos rendered with the placeholder body (render_*.py --body procedural): not kept in git
+stage2_vehicle/outputs/videos/

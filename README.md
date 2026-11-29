@@ -6,7 +6,7 @@ A three-stage project. Each stage lives in its own directory and is a member of 
 | Stage | Directory | Status |
 |---|---|---|
 | 1. The 13B-REW twin-rotor Wankel engine, simulated and visualised | [stage1_engine/](stage1_engine/) | done |
-| 2. That engine in a full RX-7 vehicle simulation | `stage2_vehicle/` | not started |
+| 2. That engine in a full RX-7 vehicle simulation | [stage2_vehicle/](stage2_vehicle/) | done |
 | 3. An RL agent that drifts the car | `stage3_drift/` | not started |
 
 ## Setup
@@ -16,7 +16,8 @@ uv sync                                    # Python 3.12, MuJoCo 4, and the stag
 uv run scripts/mujoco_smoke_test.py        # checks that MuJoCo works
 ```
 
-Start with [stage1_engine/README.md](stage1_engine/README.md).
+Then read [stage1_engine/README.md](stage1_engine/README.md) and [stage2_vehicle/README.md](stage2_vehicle/README.md).
+`uv run pytest` runs the tests of both stages.
 
 ## Layout
 
@@ -29,6 +30,21 @@ stage1_engine/
   assets/               generated meshes and MJCF models
   outputs/              videos, plots, data
   tests/
+stage2_vehicle/
+  src/rx7_vehicle/      the car: turbos, driveline, chassis, tyres, drivers, drift environment
+  scripts/, assets/, outputs/, tests/     as in stage 1
 ```
 
-Later stages get the same shape and import `rx7_engine` from stage 1.
+Stage 2 imports `rx7_engine` from stage 1 and uses its torque map; stage 3 will import
+`rx7_vehicle.env.DriftCircleEnv` from stage 2.
+
+## Third-party material
+
+The RX-7 body drawn in stage 2 is based on
+["2002 Mazda RX-7 Spirit-R"](https://sketchfab.com/3d-models/2002-mazda-rx-7-spirit-r-277e2569280d4c9fa3bc3a85bbc627f1)
+by [OUTPISTON](https://sketchfab.com/outpiston), in the version prepared for the
+[rx7sim](https://www.aaroncendan.me/rx7sim) project, licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The model, the meshes converted
+from it (`stage2_vehicle/assets/rx7_body/`) and the videos that show it
+(`stage2_vehicle/outputs/videos_body_model/`) are shared under that licence: credit, no commercial
+use, same licence for anything made from them. Each directory has a `LICENSE.md` with the details.

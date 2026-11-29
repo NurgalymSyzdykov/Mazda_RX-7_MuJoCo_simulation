@@ -1,0 +1,141 @@
+{
+  "source": "source",
+  "parts": [
+    {
+      "name": "body_badges",
+      "key": "badges",
+      "file": "body_badges.obj",
+      "texture": "tex_badges.png",
+      "triangles": 58
+    },
+    {
+      "name": "body_cab",
+      "key": "cab",
+      "file": "body_cab.obj",
+      "texture": "tex_cab.png",
+      "triangles": 1967
+    },
+    {
+      "name": "body_chassis",
+      "key": "chassis",
+      "file": "body_chassis.obj",
+      "texture": "tex_chassis.png",
+      "triangles": 1286
+    },
+    {
+      "name": "body_ext",
+      "key": "ext",
+      "file": "body_ext.obj",
+      "texture": "tex_ext.png",
+      "triangles": 11979
+    },
+    {
+      "name": "body_lights",
+      "key": "lights",
+      "file": "body_lights.obj",
+      "texture": "tex_lights.png",
+      "triangles": 1510
+    },
+    {
+      "name": "body_misc",
+      "key": "misc",
+      "file": "body_misc.obj",
+      "texture": "tex_misc.png",
+      "triangles": 5690
+    },
+    {
+      "name": "body_windows",
+      "key": "windows",
+      "file": "body_windows.obj",
+      "texture": null,
+      "triangles": 1282
+    }
+  ],
+  "wheel": [
+    {
+      "name": "wheel_misc_L",
+      "key": "misc",
+      "side": "L",
+      "role": "caliper",
+      "file": "wheel_misc_L.obj",
+      "texture": "tex_wheel_misc.png",
+      "triangles": 24
+    },
+    {
+      "name": "wheel_misc_R",
+      "key": "misc",
+      "side": "R",
+      "role": "caliper",
+      "file": "wheel_misc_R.obj",
+      "texture": "tex_wheel_misc.png",
+      "triangles": 24
+    },
+    {
+      "name": "wheel_rotor_L",
+      "key": "rotor",
+      "side": "L",
+      "role": "rotating",
+      "file": "wheel_rotor_L.obj",
+      "texture": "tex_wheel_rotor.png",
+      "triangles": 52
+    },
+    {
+      "name": "wheel_rotor_R",
+      "key": "rotor",
+      "side": "R",
+      "role": "rotating",
+      "file": "wheel_rotor_R.obj",
+      "texture": "tex_wheel_rotor.png",
+      "triangles": 52
+    },
+    {
+      "name": "wheel_tyre_L",
+      "key": "tyre",
+      "side": "L",
+      "role": "rotating",
+      "file": "wheel_tyre_L.obj",
+      "texture": "tex_wheel_tyre.png",
+      "triangles": 432
+    },
+    {
+      "name": "wheel_tyre_R",
+      "key": "tyre",
+      "side": "R",
+      "role": "rotating",
+      "file": "wheel_tyre_R.obj",
+      "texture": "tex_wheel_tyre.png",
+      "triangles": 432
+    },
+    {
+      "name": "wheel_wheel_L",
+      "key": "wheel",
+      "side": "L",
+      "role": "rotating",
+      "file": "wheel_wheel_L.obj",
+      "texture": "tex_wheel_wheel.png",
+      "triangles": 1736
+    },
+    {
+      "name": "wheel_wheel_R",
+      "key": "wheel",
+      "side": "R",
+      "role": "rotating",
+      "file": "wheel_wheel_R.obj",
+      "texture": "tex_wheel_wheel.png",
+      "triangles": 1736
+    }
+  ],
+  "triangles": 26016,
+  "bounds": {
+    "min": [
+      -2.2521997961764493,
+      -0.9574999809265137,
+      0.17079967964105086
+    ],
+    "max": [
+      2.047100154201166,
+      0.9574999809265137,
+      1.2179001320732268
+    ]
+  }
+}
