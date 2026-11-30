@@ -7,17 +7,17 @@
  "static": {
   "total_mass_kg": 1363.0,
   "curb_mass_kg": 1288.0,
-  "front_weight_pct": 48.977904,
-  "left_weight_pct": 51.366574,
+  "front_weight_pct": 48.977854,
+  "left_weight_pct": 51.366379,
   "corner_loads_n": [
-   3364.42344,
-   3184.435109,
-   3503.825258,
-   3318.363164
+   3364.432182,
+   3184.425621,
+   3503.796615,
+   3318.40458
   ],
-  "cg_height_m": 0.456639,
-  "cg_height_curb_m": 0.459937,
-  "ride_height_error_mm": -0.044141,
+  "cg_height_m": 0.456638,
+  "cg_height_curb_m": 0.459936,
+  "ride_height_error_mm": -0.044429,
   "front_weight_pct_curb": 50.0,
   "driver_mass_kg": 75.0,
   "unsprung_per_corner_kg": 45.0,
@@ -28,16 +28,16 @@
   ],
   "chassis_body_mass_kg": 1104.0,
   "static_camber_deg": [
-   0.076828,
-   0.078497,
-   -1.220572,
-   -1.220239
+   0.076917,
+   0.078476,
+   -1.220836,
+   -1.220565
   ],
   "static_toe_deg": [
-   0.06719,
-   0.058087,
-   0.084273,
-   0.084206
+   0.066832,
+   0.058125,
+   0.084527,
+   0.084458
   ],
   "ride_frequency_hz": [
    1.256351,
@@ -210,17 +210,17 @@
    "on_centre_ratio": 16.609175,
    "overall_ratio_published": 15.0,
    "mean_ratio_lock_to_lock": 15.351332,
-   "turning_circle_kerb_to_kerb_m": 10.541889
+   "turning_circle_kerb_to_kerb_m": 10.541525
   },
   "mujoco_vs_solver": {
    "travel_mm": [
-    54.601125,
-    54.537171,
-    58.737181,
-    58.670754
+    54.3259,
+    54.260586,
+    58.658958,
+    58.591085
    ],
-   "worst_camber_difference_deg": 0.007192,
-   "worst_toe_difference_deg": 0.018055
+   "worst_camber_difference_deg": 0.008313,
+   "worst_toe_difference_deg": 0.023263
   }
  },
  "turbo": {
@@ -283,44 +283,44 @@
   "pull": {
    "2": {
     "boost_at_3000_psi": 10.007781,
-    "dip_psi": 7.500801,
-    "dip_rpm": 4501.324238,
+    "dip_psi": 7.50079,
+    "dip_rpm": 4501.312025,
     "recovery_s": 0.26,
-    "torque_drop_nm": 16.020419,
+    "torque_drop_nm": 16.020647,
     "boost_at_6500_bar": 0.62936,
     "boost_at_7500_psi": 9.093863,
-    "time_2000_to_7500_s": 5.24896
+    "time_2000_to_7500_s": 5.248972
    },
    "3": {
     "boost_at_3000_psi": 10.0076,
-    "dip_psi": 7.978543,
-    "dip_rpm": 4501.812561,
+    "dip_psi": 7.978525,
+    "dip_rpm": 4501.795867,
     "recovery_s": 0.24,
-    "torque_drop_nm": 12.880451,
+    "torque_drop_nm": 12.88078,
     "boost_at_6500_bar": 0.628051,
     "boost_at_7500_psi": 9.093863,
-    "time_2000_to_7500_s": 11.200614
+    "time_2000_to_7500_s": 11.200656
    },
    "4": {
     "boost_at_3000_psi": 10.0076,
-    "dip_psi": 8.160032,
-    "dip_rpm": 4501.375834,
+    "dip_psi": 8.160014,
+    "dip_rpm": 4501.359841,
     "recovery_s": 0.23,
-    "torque_drop_nm": 11.784494,
+    "torque_drop_nm": 11.784815,
     "boost_at_6500_bar": 0.627421,
     "boost_at_7500_psi": 9.093863,
-    "time_2000_to_7500_s": 25.212371
+    "time_2000_to_7500_s": 25.212494
    }
   },
   "pull_uncalibrated": {
    "2": {
-    "dip_psi": 9.917628
+    "dip_psi": 9.917602
    },
    "3": {
-    "dip_psi": 9.905982
+    "dip_psi": 9.905991
    },
    "4": {
-    "dip_psi": 9.893826
+    "dip_psi": 9.893837
    }
   }
  },
@@ -346,40 +346,40 @@
  },
  "wheel_torque": {
   "1": {
-   "peak_wheel_torque_nm": 3087.850615,
-   "at_kmh": 45.079194,
-   "at_rpm": 5876.549343,
-   "speed_at_7800_kmh": 61.044905
+   "peak_wheel_torque_nm": 3087.875444,
+   "at_kmh": 45.079901,
+   "at_rpm": 5876.522848,
+   "speed_at_7800_kmh": 61.045678
   },
   "2": {
-   "peak_wheel_torque_nm": 2077.698303,
-   "at_kmh": 69.539809,
-   "at_rpm": 5088.470534,
-   "speed_at_7800_kmh": 107.515056
+   "peak_wheel_torque_nm": 2077.699419,
+   "at_kmh": 69.540161,
+   "at_rpm": 5088.4539,
+   "speed_at_7800_kmh": 107.515742
   },
   "3": {
-   "peak_wheel_torque_nm": 1493.43219,
-   "at_kmh": 100.898717,
-   "at_rpm": 5038.042963,
-   "speed_at_7800_kmh": 157.128671
+   "peak_wheel_torque_nm": 1493.432351,
+   "at_kmh": 100.898884,
+   "at_rpm": 5038.023341,
+   "speed_at_7800_kmh": 157.129281
   },
   "4": {
-   "peak_wheel_torque_nm": 1110.609414,
-   "at_kmh": 140.73601,
-   "at_rpm": 5015.906729,
-   "speed_at_7800_kmh": 219.861828
+   "peak_wheel_torque_nm": 1110.609474,
+   "at_kmh": 140.73591,
+   "at_rpm": 5015.884897,
+   "speed_at_7800_kmh": 219.862268
   },
   "5": {
-   "peak_wheel_torque_nm": 794.957227,
-   "at_kmh": 196.486292,
-   "at_rpm": 5004.746399,
+   "peak_wheel_torque_nm": 794.957245,
+   "at_kmh": 196.485756,
+   "at_rpm": 5004.723229,
    "speed_at_7800_kmh": null
   },
   "chassis_dyno_4th": {
-   "peak_wheel_power_kw": 176.549244,
-   "peak_wheel_power_hp": 236.756396,
-   "at_rpm": 7900.237085,
-   "peak_wheel_torque_at_engine_nm": 270.880161,
+   "peak_wheel_power_kw": 176.549243,
+   "peak_wheel_power_hp": 236.756395,
+   "at_rpm": 7900.221783,
+   "peak_wheel_torque_at_engine_nm": 270.880186,
    "driveline_loss_pct_at_peak": 7.105972
   }
  },
@@ -391,47 +391,47 @@
    "0-160 km/h": 12.32,
    "0-100 mph": 12.46,
    "quarter_mile_s": 13.75,
-   "quarter_mile_kmh": 169.104244,
+   "quarter_mile_kmh": 169.104888,
    "0-200 km/h": 19.63,
    "rollout_s": 0.37,
    "0-60 mph (1 ft rollout)": 4.84,
    "0-100 mph (1 ft rollout)": 12.09,
    "quarter_mile_s (1 ft rollout)": 13.38,
-   "brake_60_m": 36.279299,
-   "brake_60_mean_g": 1.011072,
-   "brake_60_peak_g": 1.296981,
-   "brake_65_m": 41.762178,
-   "brake_65_mean_g": 1.030762,
-   "brake_70_m": 48.51365,
-   "brake_70_mean_g": 1.02891,
-   "brake_80_m": 62.881314,
-   "brake_80_mean_g": 1.036768,
-   "skidpad_200ft_g": 0.949054,
-   "skidpad_200ft_kmh": 60.633952,
-   "understeer_gradient_deg_per_g": 0.894832,
-   "understeer_gradient_handwheel_deg_per_g": 35.09251,
-   "roll_gradient_deg_per_g": 5.148049,
-   "skidpad_300ft_g": 0.958807,
-   "skidpad_300ft_kmh": 74.641718,
+   "brake_60_m": 36.074477,
+   "brake_60_mean_g": 1.016811,
+   "brake_60_peak_g": 1.307455,
+   "brake_65_m": 41.916644,
+   "brake_65_mean_g": 1.026961,
+   "brake_70_m": 48.509916,
+   "brake_70_mean_g": 1.028987,
+   "brake_80_m": 62.993513,
+   "brake_80_mean_g": 1.034919,
+   "skidpad_200ft_g": 0.94914,
+   "skidpad_200ft_kmh": 60.636692,
+   "understeer_gradient_deg_per_g": 0.892374,
+   "understeer_gradient_handwheel_deg_per_g": 35.017714,
+   "roll_gradient_deg_per_g": 5.147234,
+   "skidpad_300ft_g": 0.959198,
+   "skidpad_300ft_kmh": 74.656936,
    "step_steer": {
     "speed_kmh": 100.0,
     "road_wheel_deg": 1.70635,
     "handwheel_deg": 28.339014,
-    "yaw_rate_ss_deg_s": 8.577273,
-    "lateral_g_ss": 0.422524,
+    "yaw_rate_ss_deg_s": 8.585401,
+    "lateral_g_ss": 0.422924,
     "yaw_rate_rise_time_s": 0.17,
     "lateral_accel_rise_time_s": 0.17,
-    "yaw_rate_overshoot_pct": 10.796591,
-    "yaw_gain_per_s": 5.026678,
-    "beta_ss_deg": -0.856548,
-    "roll_ss_deg": 2.142526,
-    "understeer_gradient_deg_per_g": 2.266272
+    "yaw_rate_overshoot_pct": 10.775881,
+    "yaw_gain_per_s": 5.031441,
+    "beta_ss_deg": -0.857996,
+    "roll_ss_deg": 2.144369,
+    "understeer_gradient_deg_per_g": 2.262451
    },
-   "top_speed_kmh": 262.566433,
-   "top_speed_rpm": 6677.11963,
+   "top_speed_kmh": 262.566196,
+   "top_speed_rpm": 6677.112649,
    "top_speed_gear": 5,
-   "top_speed_front_load_n": 6280.23488,
-   "top_speed_rear_load_n": 6799.215449
+   "top_speed_front_load_n": 6280.233165,
+   "top_speed_rear_load_n": 6799.218937
   },
   "uncalibrated": {
    "0-60 km/h": 3.16,
@@ -440,62 +440,62 @@
    "0-160 km/h": 12.32,
    "0-100 mph": 12.46,
    "quarter_mile_s": 13.95,
-   "quarter_mile_kmh": 170.315635,
+   "quarter_mile_kmh": 170.326742,
    "0-200 km/h": 19.43,
    "rollout_s": 0.37,
    "0-60 mph (1 ft rollout)": 5.16,
    "0-100 mph (1 ft rollout)": 12.09,
    "quarter_mile_s (1 ft rollout)": 13.58,
-   "brake_60_m": 38.608229,
-   "brake_60_mean_g": 0.950082,
-   "brake_60_peak_g": 1.118805,
-   "brake_65_m": 45.006239,
-   "brake_65_mean_g": 0.956464,
-   "brake_70_m": 51.860203,
-   "brake_70_mean_g": 0.962514,
-   "brake_80_m": 66.697876,
-   "brake_80_mean_g": 0.977442,
-   "skidpad_200ft_g": 0.874583,
-   "skidpad_200ft_kmh": 58.206418,
-   "understeer_gradient_deg_per_g": 0.933427,
-   "understeer_gradient_handwheel_deg_per_g": 34.83677,
-   "roll_gradient_deg_per_g": 5.148292,
-   "skidpad_300ft_g": 0.876644,
-   "skidpad_300ft_kmh": 71.371942,
+   "brake_60_m": 38.606759,
+   "brake_60_mean_g": 0.950116,
+   "brake_60_peak_g": 1.135175,
+   "brake_65_m": 44.812367,
+   "brake_65_mean_g": 0.9606,
+   "brake_70_m": 51.939643,
+   "brake_70_mean_g": 0.96104,
+   "brake_80_m": 66.677495,
+   "brake_80_mean_g": 0.977739,
+   "skidpad_200ft_g": 0.874582,
+   "skidpad_200ft_kmh": 58.206393,
+   "understeer_gradient_deg_per_g": 0.930924,
+   "understeer_gradient_handwheel_deg_per_g": 34.761133,
+   "roll_gradient_deg_per_g": 5.147474,
+   "skidpad_300ft_g": 0.876646,
+   "skidpad_300ft_kmh": 71.372031,
    "step_steer": {
     "speed_kmh": 100.0,
     "road_wheel_deg": 1.70635,
     "handwheel_deg": 28.339014,
-    "yaw_rate_ss_deg_s": 8.615434,
-    "lateral_g_ss": 0.424401,
+    "yaw_rate_ss_deg_s": 8.623624,
+    "lateral_g_ss": 0.424804,
     "yaw_rate_rise_time_s": 0.17,
     "lateral_accel_rise_time_s": 0.17,
-    "yaw_rate_overshoot_pct": 10.678665,
-    "yaw_gain_per_s": 5.049042,
-    "beta_ss_deg": -0.872496,
-    "roll_ss_deg": 2.152142,
-    "understeer_gradient_deg_per_g": 2.248399
+    "yaw_rate_overshoot_pct": 10.656902,
+    "yaw_gain_per_s": 5.053842,
+    "beta_ss_deg": -0.873993,
+    "roll_ss_deg": 2.153999,
+    "understeer_gradient_deg_per_g": 2.244583
    },
-   "top_speed_kmh": 265.012943,
-   "top_speed_rpm": 6741.147554,
+   "top_speed_kmh": 265.0126,
+   "top_speed_rpm": 6741.135408,
    "top_speed_gear": 5,
-   "top_speed_front_load_n": 6275.054534,
-   "top_speed_rear_load_n": 6798.855727
+   "top_speed_front_load_n": 6275.039587,
+   "top_speed_rear_load_n": 6798.862105
   }
  },
  "top_speed_budget": {
   "at_simulated_top_speed": {
-   "speed_kmh": 262.566433,
-   "rpm": 6596.584509,
+   "speed_kmh": 262.566196,
+   "rpm": 6596.57855,
    "engine_kw": 190.0,
    "gear_mesh_loss_kw": 14.915,
-   "driveline_drag_kw": 3.368163,
-   "at_wheels_kw": 171.716837,
-   "aero_kw": 131.865422,
-   "rolling_kw": 37.491881,
+   "driveline_drag_kw": 3.368158,
+   "at_wheels_kw": 171.716842,
+   "aero_kw": 131.865065,
+   "rolling_kw": 37.491797,
    "rolling_coefficient": 0.039315,
-   "surplus_kw": 2.359534,
-   "lift_n": 291.610083
+   "surplus_kw": 2.35998,
+   "lift_n": 291.609556
   },
   "at_published_top_speed": {
    "speed_kmh": 255.885696,
@@ -517,35 +517,35 @@
    "ended": "completed",
    "duration_s": 30.0,
    "radius_m": 15.0,
-   "mean_slip_angle_deg": 29.588931,
-   "slip_angle_std_deg": 1.646854,
-   "min_slip_angle_deg": 23.766737,
-   "mean_abs_line_error_m": 0.17119,
-   "max_abs_line_error_m": 0.931659,
-   "mean_speed_kmh": 40.731036,
-   "mean_rpm": 3419.083603,
-   "mean_throttle": 0.192967,
-   "laps": 3.63541
+   "mean_slip_angle_deg": 29.59192,
+   "slip_angle_std_deg": 1.646564,
+   "min_slip_angle_deg": 23.770339,
+   "mean_abs_line_error_m": 0.171217,
+   "max_abs_line_error_m": 0.930549,
+   "mean_speed_kmh": 40.729536,
+   "mean_rpm": 3418.821219,
+   "mean_throttle": 0.192965,
+   "laps": 3.635308
   },
   "clockwise": {
    "held": true,
    "ended": "completed",
    "duration_s": 30.0,
    "radius_m": 15.0,
-   "mean_slip_angle_deg": 30.09442,
-   "slip_angle_std_deg": 1.784729,
-   "min_slip_angle_deg": 23.715754,
-   "mean_abs_line_error_m": 0.17217,
-   "max_abs_line_error_m": 1.143507,
-   "mean_speed_kmh": 40.475894,
-   "mean_rpm": 3403.774755,
-   "mean_throttle": 0.192697,
-   "laps": 3.607063
+   "mean_slip_angle_deg": 30.097567,
+   "slip_angle_std_deg": 1.784741,
+   "min_slip_angle_deg": 23.718337,
+   "mean_abs_line_error_m": 0.172186,
+   "max_abs_line_error_m": 1.142104,
+   "mean_speed_kmh": 40.474323,
+   "mean_rpm": 3403.48045,
+   "mean_throttle": 0.192694,
+   "laps": 3.606946
   },
   "grip_0.85": {
    "held": false,
    "ended": "spun",
-   "duration_s": 2.48,
+   "duration_s": 2.47,
    "mean_slip_angle_deg": null,
    "mean_abs_line_error_m": null
   },
@@ -553,29 +553,29 @@
    "held": true,
    "ended": "completed",
    "duration_s": 30.0,
-   "mean_slip_angle_deg": 35.373387,
-   "mean_abs_line_error_m": 0.172597
+   "mean_slip_angle_deg": 35.375842,
+   "mean_abs_line_error_m": 0.173013
   },
   "grip_0.95": {
    "held": true,
    "ended": "completed",
    "duration_s": 30.0,
-   "mean_slip_angle_deg": 32.390419,
-   "mean_abs_line_error_m": 0.176095
+   "mean_slip_angle_deg": 32.392829,
+   "mean_abs_line_error_m": 0.176118
   },
   "grip_1.05": {
    "held": true,
    "ended": "completed",
    "duration_s": 30.0,
-   "mean_slip_angle_deg": 26.61429,
-   "mean_abs_line_error_m": 0.172629
+   "mean_slip_angle_deg": 26.618524,
+   "mean_abs_line_error_m": 0.172523
   },
   "grip_1.10": {
    "held": true,
    "ended": "completed",
    "duration_s": 30.0,
-   "mean_slip_angle_deg": 23.388479,
-   "mean_abs_line_error_m": 0.183489
+   "mean_slip_angle_deg": 23.395632,
+   "mean_abs_line_error_m": 0.182723
   },
   "grip_1.15": {
    "held": false,
@@ -587,22 +587,22 @@
  },
  "speed": {
   "timestep_s": 0.001,
-  "microseconds_per_step": 55.274726,
-  "realtime_factor": 18.091451,
+  "microseconds_per_step": 58.568165,
+  "realtime_factor": 17.074122,
   "steps_timed": 20000,
   "nv": 28,
   "mujoco_version": "4.0.1",
-  "realtime_factor_with_100hz_python_driver": 16.171255
+  "realtime_factor_with_100hz_python_driver": 14.460228
  },
  "env": {
   "env_checker": "passed",
   "random_steps": 2000,
   "episodes_finished": 61,
-  "mean_reward_per_step": -0.142513,
-  "observation_min": -1.153621,
-  "observation_max": 1.720568,
+  "mean_reward_per_step": -0.142512,
+  "observation_min": -1.153733,
+  "observation_max": 1.720591,
   "finite": true,
-  "realtime_factor": 15.967819,
+  "realtime_factor": 15.284947,
   "observations": 18,
   "actions": 3
  },
@@ -618,117 +618,117 @@
    "change_pct": 0.072727
   },
   "quarter_mile_kmh": {
-   "dt_1ms": 169.104244,
-   "dt_0p5ms": 169.160885,
-   "change_pct": 0.033495
+   "dt_1ms": 169.104888,
+   "dt_0p5ms": 169.16156,
+   "change_pct": 0.033513
   },
   "brake_60_m": {
-   "dt_1ms": 36.279299,
-   "dt_0p5ms": 36.335371,
-   "change_pct": 0.154558
+   "dt_1ms": 36.074477,
+   "dt_0p5ms": 36.278206,
+   "change_pct": 0.564744
   },
   "skidpad_200ft_g": {
-   "dt_1ms": 0.949054,
-   "dt_0p5ms": 0.949021,
-   "change_pct": -0.003481
+   "dt_1ms": 0.94914,
+   "dt_0p5ms": 0.949023,
+   "change_pct": -0.012297
   }
  },
  "sensitivity": [
   {
    "change": "baseline",
-   "top_speed_kmh": 262.566433,
-   "top_speed_rpm": 6677.11963,
+   "top_speed_kmh": 262.566196,
+   "top_speed_rpm": 6677.112649,
    "0-100 km/h": 5.46,
    "quarter_mile_s": 13.75,
-   "quarter_mile_kmh": 169.104244
+   "quarter_mile_kmh": 169.104888
   },
   {
    "change": "raw stage-1 map (no cap at the published power peak)",
-   "top_speed_kmh": 265.015545,
-   "top_speed_rpm": 6740.869261,
+   "top_speed_kmh": 265.015212,
+   "top_speed_rpm": 6740.858649,
    "0-100 km/h": 5.41,
    "quarter_mile_s": 13.67,
-   "quarter_mile_kmh": 170.839965
+   "quarter_mile_kmh": 170.840664
   },
   {
    "change": "final-drive efficiency 0.95 -> 0.92 (total gear loss 8 % -> 11 %)",
-   "top_speed_kmh": 259.63412,
-   "top_speed_rpm": 6600.872365,
+   "top_speed_kmh": 259.633878,
+   "top_speed_rpm": 6600.865132,
    "0-100 km/h": 5.56,
    "quarter_mile_s": 13.87,
-   "quarter_mile_kmh": 167.392278
+   "quarter_mile_kmh": 167.392795
   },
   {
    "change": "frontal area 1.79 -> 1.88 m2 (+5 %)",
-   "top_speed_kmh": 259.142244,
-   "top_speed_rpm": 6591.470079,
+   "top_speed_kmh": 259.142017,
+   "top_speed_rpm": 6591.463261,
    "0-100 km/h": 5.46,
    "quarter_mile_s": 13.76,
-   "quarter_mile_kmh": 168.737196
+   "quarter_mile_kmh": 168.737799
   },
   {
    "change": "Cd 0.31 -> 0.33",
-   "top_speed_kmh": 258.174968,
-   "top_speed_rpm": 6567.277822,
+   "top_speed_kmh": 258.174742,
+   "top_speed_rpm": 6567.27098,
    "0-100 km/h": 5.46,
    "quarter_mile_s": 13.77,
-   "quarter_mile_kmh": 168.673461
+   "quarter_mile_kmh": 168.674064
   },
   {
    "change": "rolling resistance: Wong's fit (what the prototype used; 0.016 at 256 km/h)",
-   "top_speed_kmh": 275.307951,
-   "top_speed_rpm": 7003.008247,
+   "top_speed_kmh": 275.294453,
+   "top_speed_rpm": 7002.646068,
    "0-100 km/h": 5.48,
    "quarter_mile_s": 13.75,
-   "quarter_mile_kmh": 169.807419
+   "quarter_mile_kmh": 169.808673
   },
   {
    "change": "rolling resistance: Stuttgart formula as quoted by Gillespie (0.063 at 256 km/h)",
-   "top_speed_kmh": 248.902015,
-   "top_speed_rpm": 6327.739439,
+   "top_speed_kmh": 248.901711,
+   "top_speed_rpm": 6327.730513,
    "0-100 km/h": 5.47,
    "quarter_mile_s": 13.8,
-   "quarter_mile_kmh": 167.728752
+   "quarter_mile_kmh": 167.729316
   },
   {
    "change": "upshift at 7000 instead of 7800 rpm",
-   "top_speed_kmh": 262.543771,
-   "top_speed_rpm": 6676.546835,
+   "top_speed_kmh": 262.543537,
+   "top_speed_rpm": 6676.539673,
    "0-100 km/h": 5.84,
    "quarter_mile_s": 13.98,
-   "quarter_mile_kmh": 166.786552
+   "quarter_mile_kmh": 166.787144
   },
   {
    "change": "gear change 0.25 -> 0.40 s in neutral",
-   "top_speed_kmh": 262.561869,
-   "top_speed_rpm": 6677.006338,
+   "top_speed_kmh": 262.56163,
+   "top_speed_rpm": 6676.999451,
    "0-100 km/h": 5.58,
    "quarter_mile_s": 13.92,
-   "quarter_mile_kmh": 166.776281
+   "quarter_mile_kmh": 166.777313
   },
   {
    "change": "test weight +50 kg",
-   "top_speed_kmh": 261.843198,
-   "top_speed_rpm": 6659.716187,
+   "top_speed_kmh": 261.842918,
+   "top_speed_rpm": 6659.707424,
    "0-100 km/h": 5.56,
    "quarter_mile_s": 13.87,
-   "quarter_mile_kmh": 167.518417
+   "quarter_mile_kmh": 167.518977
   },
   {
    "change": "what if: engine torque 10 % lower everywhere (not applied)",
-   "top_speed_kmh": 252.182899,
-   "top_speed_rpm": 6407.310304,
+   "top_speed_kmh": 252.182549,
+   "top_speed_rpm": 6407.30023,
    "0-100 km/h": 5.76,
    "quarter_mile_s": 14.03,
-   "quarter_mile_kmh": 165.228921
+   "quarter_mile_kmh": 165.22876
   },
   {
    "change": "what if: power falls from 190 kW at 6500 rpm to 150 kW at 8000 rpm, upshift at 7400 (not applied)",
-   "top_speed_kmh": 259.203182,
-   "top_speed_rpm": 6589.559049,
+   "top_speed_kmh": 259.203082,
+   "top_speed_rpm": 6589.555402,
    "0-100 km/h": 5.68,
    "quarter_mile_s": 14.05,
-   "quarter_mile_kmh": 163.819875
+   "quarter_mile_kmh": 163.821375
   }
  ],
  "published": [

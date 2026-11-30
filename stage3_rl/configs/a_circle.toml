@@ -1,0 +1,14 @@
+# Task a: the stage-2 environment as it is.  15 m circle, 30 deg target, grip +-10 %, both directions
+# (of each seed's two simulators one drives counter-clockwise and one clockwise).
+[env]
+kind = "stage2"
+radius = 15.0
+slip_deg = 30.0
+
+[train]
+total_steps = 300_000      # environment steps per seed
+envs_per_seed = 2          # 3 seeds x 2 = 6 simulator processes (more do not go faster on 4 cores)
+updates_per_step = 1       # gradient updates per simulator step, i.e. one per 2 transitions of each seed
+batch_size = 256
+eval_every = 25_000
+eval_episodes = 12

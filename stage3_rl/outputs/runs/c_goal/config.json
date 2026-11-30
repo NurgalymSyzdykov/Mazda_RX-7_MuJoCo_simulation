@@ -1,0 +1,58 @@
+{
+ "config": {
+  "env": {
+   "task": "goal",
+   "direction": 0,
+   "randomization": "full",
+   "noise": true,
+   "delay_steps": [
+    1,
+    2
+   ],
+   "goal_radius": [
+    10.0,
+    25.0
+   ],
+   "goal_slip_deg": [
+    20.0,
+    40.0
+   ],
+   "goal_change_probability": 0.5
+  },
+  "train": {
+   "total_steps": 600000,
+   "envs_per_seed": 2,
+   "updates_per_step": 1,
+   "batch_size": 256,
+   "eval_every": 50000,
+   "eval_episodes": 12
+  },
+  "name": "c_goal"
+ },
+ "train": {
+  "total_steps": 400000,
+  "envs_per_seed": 2,
+  "updates_per_step": 1,
+  "batch_size": 256,
+  "buffer_size": 500000,
+  "learning_starts": 5000,
+  "learning_rate": 0.0003,
+  "gamma": 0.99,
+  "tau": 0.005,
+  "net_arch": [
+   256,
+   256
+  ],
+  "eval_every": 50000,
+  "eval_episodes": 12,
+  "checkpoint_every": 100000,
+  "device": "auto",
+  "min_free_mb": 1500.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "init_from": "b_random"
+}

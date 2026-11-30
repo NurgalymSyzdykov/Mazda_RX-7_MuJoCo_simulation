@@ -11,7 +11,8 @@ Model
                Ky = ky_max Fz0 sin(2 atan(Fz / (ky_load Fz0))) so it saturates with load
 * combined     slip-vector similarity: both slips are normalised by their peak values and the
                force follows the resultant slip
-* camber       camber thrust as an equivalent slip-angle shift
+* camber       camber thrust as an equivalent slip-angle shift, fading out below ``v_low`` of
+               rolling speed (a tyre that is not rolling makes none)
 * transient    first-order relaxation of both slips over a travelled distance (relaxation length)
 * moments      aligning torque from a pneumatic trail that vanishes at the friction peak;
                rolling resistance as a torque on the wheel, rising with speed squared;
@@ -133,7 +134,10 @@ def tyre_forces(xpos, xmat, xipos, cvel, subtree_com, wheel_ids, root_ids, omega
         st[0, i] += (kappa - st[0, i]) * min(roll / prm[15] * dt, 1.0)
         st[1, i] += (tan_a - st[1, i]) * min(roll / prm[16] * dt, 1.0)
         lean = -math.asin(max(min(az, 1.0), -1.0))
-        f_x, f_y, m_z = slip_forces(prm, fz, st[0, i], st[1, i], lean, grip[i])
+        # Camber thrust needs the tyre to roll.  Without this fade a parked car is pushed by the
+        # thrust of its cambered, toed-in wheels (it crept at 0.25 mm/s).
+        lean_rolling = lean * min(max(abs(vx), abs(omega[i] * r_eff)) / v_low, 1.0)
+        f_x, f_y, m_z = slip_forces(prm, fz, st[0, i], st[1, i], lean_rolling, grip[i])
         FXw = f_x * fx_ + f_y * lx
         FYw = f_x * fy_ + f_y * ly
         rx, ry, rz = px - xipos[b, 0], py - xipos[b, 1], pz - xipos[b, 2]

@@ -1,0 +1,103 @@
+{
+ "task": "c_goal",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "init_from": "b_random",
+ "steps_per_seed": 400000,
+ "total_steps": 1200000,
+ "updates": 199000,
+ "wall_clock_s": 2236.3,
+ "validation_s": 140.1,
+ "steps_per_s": 572.5,
+ "updates_per_s": 94.9,
+ "simulators": 6,
+ "device": "cuda",
+ "hardware": {
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "logical_cpus": 8,
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.9"
+ },
+ "peak_memory_mb": 4720,
+ "lowest_free_memory_mb": 6733,
+ "best_validation": {
+  "0": {
+   "success": 1.0,
+   "drift_time": 0.730138888888889
+  },
+  "1": {
+   "success": 1.0,
+   "drift_time": 0.836527777777778
+  },
+  "2": {
+   "success": 1.0,
+   "drift_time": 0.8454166666666668
+  }
+ },
+ "final_validation": {
+  "0": {
+   "steps": 400000,
+   "wall_s": 2236.2,
+   "updates": 199000,
+   "steps_per_s": 572.5,
+   "train_episodes": 731,
+   "train_reward": 289.86,
+   "train_success": 0.88,
+   "train_length_s": 27.83,
+   "eval_success": 1.0,
+   "eval_drift_time": 0.73,
+   "eval_slip_mean": 27.08,
+   "eval_slip_abs_error": 6.61,
+   "eval_line_mean": 1.577,
+   "eval_line_max": 3.816,
+   "eval_speed_kmh": 40.4,
+   "eval_reward": 354.4,
+   "eval_changes_completed": 0.0,
+   "ent_coef": 0.0265
+  },
+  "1": {
+   "steps": 400000,
+   "wall_s": 2236.2,
+   "updates": 199000,
+   "steps_per_s": 572.5,
+   "train_episodes": 725,
+   "train_reward": 365.2,
+   "train_success": 0.92,
+   "train_length_s": 29.0,
+   "eval_success": 1.0,
+   "eval_drift_time": 0.837,
+   "eval_slip_mean": 33.33,
+   "eval_slip_abs_error": 4.35,
+   "eval_line_mean": 1.071,
+   "eval_line_max": 2.74,
+   "eval_speed_kmh": 42.8,
+   "eval_reward": 410.1,
+   "eval_changes_completed": 0.0,
+   "ent_coef": 0.0336
+  },
+  "2": {
+   "steps": 400000,
+   "wall_s": 2236.2,
+   "updates": 199000,
+   "steps_per_s": 572.5,
+   "train_episodes": 724,
+   "train_reward": 359.44,
+   "train_success": 0.96,
+   "train_length_s": 29.26,
+   "eval_success": 1.0,
+   "eval_drift_time": 0.825,
+   "eval_slip_mean": 32.54,
+   "eval_slip_abs_error": 4.67,
+   "eval_line_mean": 1.14,
+   "eval_line_max": 3.381,
+   "eval_speed_kmh": 42.8,
+   "eval_reward": 405.0,
+   "eval_changes_completed": 0.0,
+   "ent_coef": 0.0339
+  }
+ }
+}
