@@ -81,13 +81,14 @@ def grid_table(e: dict) -> None:
 
 
 def training_table() -> None:
-    print("| Task | Starts from | Steps per seed | Steps, all seeds | Gradient updates | Wall-clock | Steps/s while training | Peak memory |")
+    print("| Task | Starts from | Steps per seed | Steps, all seeds | Gradient updates (each updates all three seeds) | Wall-clock, three seeds "
+          "together | Steps/s while training | Least free memory on the machine |")
     print("|---|---|---|---|---|---|---|---|")
     for t in TASKS:
         _, s = load(t)
         if s:
             print(f"| {t} | {s['init_from'] or 'scratch'} | {s['steps_per_seed']:,} | {s['total_steps']:,} | {s['updates']:,} | "
-                  f"{s['wall_clock_s'] / 60:.0f} min | {s['steps_per_s']:.0f} | {(15807 - s['lowest_free_memory_mb']) / 1024:.1f} GB in use at most |")
+                  f"{s['wall_clock_s'] / 60:.0f} min | {s['steps_per_s']:.0f} | {s['lowest_free_memory_mb'] / 1024:.1f} GB |")
 
 
 def main() -> None:

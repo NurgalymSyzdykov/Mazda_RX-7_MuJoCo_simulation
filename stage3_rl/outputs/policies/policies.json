@@ -1,0 +1,230 @@
+{
+ "a_circle": {
+  "file": "a_circle.npz",
+  "seed": "seed1",
+  "chosen_by": "validation during training (success, then time drifting)",
+  "checkpoint_steps_per_seed": 275000,
+  "validation": {
+   "steps": 275000,
+   "eval_success": 1.0,
+   "eval_drift_time": 0.971,
+   "eval_slip_mean": 30.72,
+   "eval_line_mean": 0.103
+  },
+  "observations": 18,
+  "environment": "rx7_vehicle.env.DriftCircleEnv",
+  "held_out": {
+   "in-distribution, counter-clockwise": {
+    "success_rate": 1.0,
+    "drift_time": 0.97,
+    "slip_mean": 30.839,
+    "line_mean": 0.08
+   },
+   "in-distribution, clockwise": {
+    "success_rate": 1.0,
+    "drift_time": 0.971,
+    "slip_mean": 30.92,
+    "line_mean": 0.083
+   },
+   "grip 0.8": {
+    "success_rate": 1.0,
+    "drift_time": 0.961,
+    "slip_mean": 34.93,
+    "line_mean": 0.678
+   },
+   "grip 1.2": {
+    "success_rate": 1.0,
+    "drift_time": 0.963,
+    "slip_mean": 27.419,
+    "line_mean": 0.222
+   },
+   "+150 kg": {
+    "success_rate": 1.0,
+    "drift_time": 0.97,
+    "slip_mean": 31.237,
+    "line_mean": 0.097
+   },
+   "turbo: slow to spool, deep dip": {
+    "success_rate": 1.0,
+    "drift_time": 0.97,
+    "slip_mean": 30.882,
+    "line_mean": 0.084
+   },
+   "turbo: quick to spool, no dip": {
+    "success_rate": 1.0,
+    "drift_time": 0.97,
+    "slip_mean": 30.87,
+    "line_mean": 0.086
+   }
+  },
+  "in_distribution_condition": "in-distribution, counter-clockwise"
+ },
+ "b_random": {
+  "file": "b_random.npz",
+  "seed": "seed1",
+  "chosen_by": "validation during training (success, then time drifting)",
+  "checkpoint_steps_per_seed": 350000,
+  "validation": {
+   "steps": 350000,
+   "eval_success": 1.0,
+   "eval_drift_time": 0.951,
+   "eval_slip_mean": 31.57,
+   "eval_line_mean": 0.396
+  },
+  "observations": 26,
+  "environment": "rx7_rl.envs.DriftEnv, see configs/b_random.toml",
+  "held_out": {
+   "in-distribution, counter-clockwise": {
+    "success_rate": 0.94,
+    "drift_time": 0.879,
+    "slip_mean": 31.202,
+    "line_mean": 0.398
+   },
+   "in-distribution, clockwise": {
+    "success_rate": 0.94,
+    "drift_time": 0.879,
+    "slip_mean": 31.72,
+    "line_mean": 0.382
+   },
+   "grip 0.8": {
+    "success_rate": 0.68,
+    "drift_time": 0.618,
+    "slip_mean": 34.391,
+    "line_mean": 0.396
+   },
+   "grip 1.2": {
+    "success_rate": 0.98,
+    "drift_time": 0.849,
+    "slip_mean": 27.485,
+    "line_mean": 0.504
+   },
+   "+150 kg": {
+    "success_rate": 0.94,
+    "drift_time": 0.862,
+    "slip_mean": 30.982,
+    "line_mean": 0.507
+   },
+   "turbo: slow to spool, deep dip": {
+    "success_rate": 0.92,
+    "drift_time": 0.861,
+    "slip_mean": 30.875,
+    "line_mean": 0.378
+   },
+   "turbo: quick to spool, no dip": {
+    "success_rate": 0.98,
+    "drift_time": 0.912,
+    "slip_mean": 31.407,
+    "line_mean": 0.396
+   }
+  },
+  "in_distribution_condition": "in-distribution, counter-clockwise"
+ },
+ "c_goal": {
+  "file": "c_goal.npz",
+  "seed": "seed2",
+  "chosen_by": "validation during training (success, then time drifting)",
+  "checkpoint_steps_per_seed": 200000,
+  "validation": {
+   "steps": 200000,
+   "eval_success": 1.0,
+   "eval_drift_time": 0.845,
+   "eval_slip_mean": 32.41,
+   "eval_line_mean": 1.17
+  },
+  "observations": 26,
+  "environment": "rx7_rl.envs.DriftEnv, see configs/c_goal.toml",
+  "held_out": {
+   "in-distribution": {
+    "success_rate": 0.94,
+    "drift_time": 0.75,
+    "slip_mean": 31.501,
+    "line_mean": 1.176
+   },
+   "grip 0.8": {
+    "success_rate": 0.58,
+    "drift_time": 0.351,
+    "slip_mean": 40.248,
+    "line_mean": 1.641
+   },
+   "grip 1.2": {
+    "success_rate": 0.98,
+    "drift_time": 0.624,
+    "slip_mean": 21.46,
+    "line_mean": 1.226
+   },
+   "+150 kg": {
+    "success_rate": 0.96,
+    "drift_time": 0.713,
+    "slip_mean": 30.954,
+    "line_mean": 1.391
+   },
+   "turbo: slow to spool, deep dip": {
+    "success_rate": 0.98,
+    "drift_time": 0.752,
+    "slip_mean": 30.508,
+    "line_mean": 1.197
+   },
+   "turbo: quick to spool, no dip": {
+    "success_rate": 0.96,
+    "drift_time": 0.793,
+    "slip_mean": 32.52,
+    "line_mean": 1.08
+   }
+  },
+  "in_distribution_condition": "in-distribution"
+ },
+ "d_eight": {
+  "file": "d_eight.npz",
+  "seed": "seed0",
+  "chosen_by": "validation during training (success, then time drifting)",
+  "checkpoint_steps_per_seed": 200000,
+  "validation": {
+   "steps": 200000,
+   "eval_success": 1.0,
+   "eval_drift_time": 0.804,
+   "eval_slip_mean": 26.74,
+   "eval_line_mean": 1.221
+  },
+  "observations": 26,
+  "environment": "rx7_rl.envs.DriftEnv, see configs/d_eight.toml",
+  "held_out": {
+   "in-distribution": {
+    "success_rate": 0.92,
+    "drift_time": 0.729,
+    "slip_mean": 25.803,
+    "line_mean": 1.28
+   },
+   "grip 0.8": {
+    "success_rate": 0.68,
+    "drift_time": 0.432,
+    "slip_mean": 31.07,
+    "line_mean": 1.856
+   },
+   "grip 1.2": {
+    "success_rate": 1.0,
+    "drift_time": 0.659,
+    "slip_mean": 20.158,
+    "line_mean": 1.238
+   },
+   "+150 kg": {
+    "success_rate": 0.96,
+    "drift_time": 0.721,
+    "slip_mean": 25.1,
+    "line_mean": 1.504
+   },
+   "turbo: slow to spool, deep dip": {
+    "success_rate": 0.98,
+    "drift_time": 0.751,
+    "slip_mean": 25.861,
+    "line_mean": 1.291
+   },
+   "turbo: quick to spool, no dip": {
+    "success_rate": 0.98,
+    "drift_time": 0.756,
+    "slip_mean": 26.712,
+    "line_mean": 1.225
+   }
+  },
+  "in_distribution_condition": "in-distribution"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "task": "a_circle_sb3",
+ "seed": 0,
+ "init": null,
+ "total_steps": 150000,
+ "updates": 72500,
+ "wall_clock_s": 957.4,
+ "evaluation_s": 27.2,
+ "steps_per_s": 161.3,
+ "n_envs": 8,
+ "device": "cuda",
+ "hardware": {
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "logical_cpus": 8,
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.9"
+ },
+ "peak_memory_mb": 6232,
+ "lowest_free_memory_mb": 7302,
+ "best_validation": {
+  "success": 1.0,
+  "drift_time": 0.9702083333333333
+ },
+ "final": {
+  "steps": 150000,
+  "wall_s": 957.4,
+  "updates": 72500,
+  "steps_per_s": 161.3,
+  "train_episodes": 621,
+  "train_reward": 608.49,
+  "train_success": 1.0,
+  "train_length_s": 30.0,
+  "eval_success": 1.0,
+  "eval_drift_time": 0.97,
+  "eval_slip_mean": 29.92,
+  "eval_slip_abs_error": 0.7,
+  "eval_line_mean": 0.072,
+  "eval_line_max": 0.191,
+  "eval_speed_kmh": 36.3,
+  "eval_reward": 627.0,
+  "eval_changes_completed": 0.0,
+  "ent_coef": 0.0279
+ }
+}

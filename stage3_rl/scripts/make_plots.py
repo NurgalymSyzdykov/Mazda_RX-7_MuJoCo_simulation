@@ -112,12 +112,16 @@ def plot_conditions() -> None:
     have = [(t, label, e) for t, label, e in have if e and "conditions_across_seeds" in e]
     if not have:
         return
-    fig, axes = plt.subplots(1, len(have), figsize=(6.6 * len(have) + 1.5, 6.4), squeeze=False)
-    fig.subplots_adjust(left=0.2 / (len(have) * 0.66 + 0.15) * 0.62, right=0.985, top=0.80, bottom=0.14, wspace=0.75)
+    rows = (len(have) + 1) // 2
+    fig, axes = plt.subplots(rows, 2, figsize=(15.0, 4.3 * rows + 1.6), squeeze=False)
+    fig.subplots_adjust(left=0.215, right=0.975, top=1 - 1.6 / (4.3 * rows + 1.6), bottom=1.0 / (4.3 * rows + 1.6), wspace=0.72, hspace=0.42)
     titles(fig, "Episodes held to the end, by condition",
            "50 held-out episodes per condition.  Dot: mean of the three seeds; bar: lowest and highest seed.  "
-           "Diamond: the hand-written controller on the same cars and starts.", dy=0.05)
-    for ax, (task, label, e) in zip(axes[0], have):
+           "Diamond: the hand-written controller\non the same cars and starts.  A named condition fixes that one thing; the rest "
+           "stays as in training.", dy=0.4 / (4.3 * rows + 1.6))
+    for ax in axes.ravel()[len(have):]:
+        ax.set_visible(False)
+    for ax, (task, label, e) in zip(axes.ravel(), have):
         conds = list(e["conditions_across_seeds"])
         y = np.arange(len(conds))[::-1]
         for yi, c in zip(y, conds):
@@ -135,9 +139,10 @@ def plot_conditions() -> None:
         ax.set_title(label, fontsize=12.5, loc="left", pad=8)
         ax.set_xlabel("Success, % of episodes")
         style(ax, grid="x")
-    axes[0, 0].plot([], [], "o", ms=10, color=INK_2, label="RL agent (three seeds)")
-    axes[0, 0].plot([], [], "D", ms=8, mfc=SURFACE, mec=INK, mew=1.6, label="Hand-written controller")
-    axes[0, 0].legend(loc="upper left", bbox_to_anchor=(0.0, -0.12), ncol=2, fontsize=11)
+    last = axes.ravel()[len(have) - 1]
+    last.plot([], [], "o", ms=10, color=INK_2, label="RL agent (three seeds)")
+    last.plot([], [], "D", ms=8, mfc=SURFACE, mec=INK, mew=1.6, label="Hand-written controller")
+    last.legend(loc="upper right", bbox_to_anchor=(1.0, -0.16), ncol=2, fontsize=11)
     save(fig, "conditions.png")
 
 

@@ -160,7 +160,7 @@ def film_comparison(name: str, kwargs: dict, policy, grip: float, seconds: float
                     halves.append(c.array())
                 frame = np.concatenate(halves, axis=1)
                 c = viz.Canvas(frame)
-                c.panel([W // 2 - 330, h - 64, W // 2 + 330, h - 16], fill=(255, 255, 255, 222))
+                c.panel([W // 2 - 400, h - 64, W // 2 + 400, h - 16], fill=(255, 255, 255, 222))
                 c.text((W // 2, h - 40), f"Same car, same start: tyre grip {grip:.2f} × nominal, 15 m circle", 24, anchor="mm")
                 frame = c.array()
                 vw.write(frame)
